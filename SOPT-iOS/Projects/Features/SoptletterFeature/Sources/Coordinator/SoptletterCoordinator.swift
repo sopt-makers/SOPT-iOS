@@ -17,6 +17,8 @@ import WebFeature
 
 public final class SoptletterCoordinator: BaseCoordinator {
 
+    private typealias MessageDestination = (topicId: Int, messageId: Int)
+
     // MARK: - Properties
 
     private let factory: SoptletterFeatureBuildable
@@ -46,15 +48,19 @@ public final class SoptletterCoordinator: BaseCoordinator {
     }
     
     public func startWithMessageDetail(topicId: Int, messageId: Int) {
-        showSoptletterMain(topicId: topicId, messageId: messageId)
+        if UserDefaultKeyList.User.isCompleteSoptletterOnboarding == true {
+            showSoptletterMain(topicId: topicId, messageId: messageId)
+        } else {
+            showSoptletterOnboarding(destination: (topicId, messageId))
+        }
     }
 
     // MARK: - Navigation
-    private func showSoptletterOnboarding() {
+    private func showSoptletterOnboarding(destination: MessageDestination? = nil) {
         let soptletterOnboarding = factory.makeSoptletterOnboardingVC(coordinator: self)
-        
+
         soptletterOnboarding.vm.onStartButtonTap = { [weak self] in
-            self?.showSoptletterCheckNickname()
+            self?.showSoptletterCheckNickname(destination: destination)
         }
         
         soptletterOnboarding.vm.onNaviBackTap = { [weak self] in
@@ -68,7 +74,7 @@ public final class SoptletterCoordinator: BaseCoordinator {
         navigationController?.present(navController, animated: true)
     }
     
-    private func showSoptletterCheckNickname() {
+    private func showSoptletterCheckNickname(destination: MessageDestination?) {
         let checkNickname = factory.makeSoptletterNicknameCheckVC(coordinator: self)
         
         checkNickname.vm.onNaviBackTap = { [weak self] in
@@ -76,9 +82,9 @@ public final class SoptletterCoordinator: BaseCoordinator {
         }
         
         checkNickname.vm.onGoButtonTap = { [weak self]  in
-            self?.showSelectTopicMain(isRoot: true)
+            self?.showSelectTopicMain(isRoot: true, destination: destination)
         }
-        
+
         checkNickname.vm.showAlert = {
             AlertUtils.presentNetworkAlertVC()
         }
@@ -86,7 +92,7 @@ public final class SoptletterCoordinator: BaseCoordinator {
         soptletterRootController?.pushViewController(checkNickname.vc, animated: true)
     }
     
-    private func showSelectTopicMain(isRoot: Bool) {
+    private func showSelectTopicMain(isRoot: Bool, destination: MessageDestination? = nil) {
         let selectTopic = factory.makeSelectTopicVC(coordinator: self)
         
         selectTopic.vm.onNaviBackTap = { [weak self] in
@@ -124,6 +130,12 @@ public final class SoptletterCoordinator: BaseCoordinator {
             navController.setNavigationBarHidden(true, animated: false)
             soptletterRootController = navController
             navigationController?.present(navController, animated: true)
+        }
+
+        if let destination {
+            showSoptletterMain(topicId: destination.topicId, messageId: destination.messageId) { [weak viewModel = selectTopic.vm] in
+                viewModel?.refreshTopicTrigger()
+            }
         }
     }
 
