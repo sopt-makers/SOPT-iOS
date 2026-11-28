@@ -1,7 +1,7 @@
 name: Upload TestFlight
 
 # 수동 실행 전용 워크플로입니다. (Actions 탭 → Upload TestFlight → Run workflow)
-# develop 브랜치 기준으로 빌드해서 TestFlight에 올립니다.
+# Run workflow에서 선택한 브랜치를 빌드해서 TestFlight에 올립니다.
 on:
   workflow_dispatch:
     inputs:
@@ -48,10 +48,8 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout (develop)
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: develop
 
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
