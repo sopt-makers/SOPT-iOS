@@ -46,13 +46,17 @@ public final class SoptletterCoordinator: BaseCoordinator {
     }
     
     public func startWithMessageDetail(topicId: Int, messageId: Int) {
-        showSoptletterMain(topicId: topicId, messageId: messageId)
+        if UserDefaultKeyList.User.isCompleteSoptletterOnboarding == true {
+            showSoptletterMain(topicId: topicId, messageId: messageId)
+        } else {
+            showSoptletterOnboarding()
+        }
     }
 
     // MARK: - Navigation
     private func showSoptletterOnboarding() {
         let soptletterOnboarding = factory.makeSoptletterOnboardingVC(coordinator: self)
-        
+
         soptletterOnboarding.vm.onStartButtonTap = { [weak self] in
             self?.showSoptletterCheckNickname()
         }
@@ -78,7 +82,7 @@ public final class SoptletterCoordinator: BaseCoordinator {
         checkNickname.vm.onGoButtonTap = { [weak self]  in
             self?.showSelectTopicMain(isRoot: true)
         }
-        
+
         checkNickname.vm.showAlert = {
             AlertUtils.presentNetworkAlertVC()
         }
