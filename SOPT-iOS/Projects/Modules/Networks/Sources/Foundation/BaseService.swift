@@ -113,66 +113,16 @@ extension BaseService {
             self.provider.request(target) { response in
                 switch response {
                 case .success(let value):
-                    do {
-                        let decoder = JSONDecoder()
-                        let body = try decoder.decode(T.self, from: value.data)
-                        promise(.success(body))
-                    } catch let error {
-                        promise(.failure(error))
-                    }
+                    promise(Result { try self.decodeAppResponse(value) })
                 case .failure(let error):
-                    if case MoyaError.underlying(let error, _) = error,
-                       case AFError.requestRetryFailed(let retryError, _) = error,
-                       let retryError = retryError as? APIError,
-                       retryError == APIError.tokenReissuanceFailed {
-                        promise(.failure(retryError))
-                    } else {
-                        promise(.failure(error))
-                    }
+                    promise(.failure(self.mapRequestError(error)))
                 }
             }
         }.eraseToAnyPublisher()
     }
     
     func requestObjectWithNetworkErrorInCombine<T: Decodable>(_ target: API) -> AnyPublisher<T, Error> {
-        return Future { promise in
-            self.provider.request(target) { response in
-                switch response {
-                case .success(let value):
-                    do {
-                        guard let response = value.response else { throw NSError(domain: "이 경우는 생각 업씀", code: -1000) }
-                        
-                        switch response.statusCode {
-                        case 200...399:
-                            let decoder = JSONDecoder()
-                            let body = try decoder.decode(T.self, from: value.data)
-                            promise(.success(body))
-                        case 400...599:
-                            // NOTE: (@승호) 여기에서 서버와 에러 처리 핸들링 해서 Error도 json Decode 해야 함
-                            // 임시로 Error 처리
-                            let decoder = JSONDecoder()
-                            let body = try decoder.decode(ErrorResponse.self, from: value.data)
-                            let apiError = APIError(error: NSError(domain: "임시에러", code: -1001), statusCode: response.statusCode, response: body)
-                            debugPrint(apiError)
-                            throw apiError
-                        default: break
-                        }
-                    } catch let error {
-                        debugPrint("디코딩 에러")
-                        promise(.failure(error))
-                    }
-                case .failure(let error):
-                    if case MoyaError.underlying(let error, _) = error,
-                       case AFError.requestRetryFailed(let retryError, _) = error,
-                       let retryError = retryError as? APIError,
-                       retryError == APIError.tokenReissuanceFailed {
-                        promise(.failure(retryError))
-                    } else {
-                        promise(.failure(error))
-                    }
-                }
-            }
-        }.eraseToAnyPublisher()
+        requestObjectInCombine(target)
     }
     
     func opRequestObjectInCombine<T: Decodable>(_ target: API) -> AnyPublisher<T, Error> {
@@ -299,42 +249,9 @@ extension BaseService {
                 
                 switch response {
                 case .success(let value):
-                    do {
-                        guard let response = value.response else {
-                            throw NSError(domain: "응답값이 비어있습니다", code: -1000)
-                        }
-                        
-                        switch response.statusCode {
-                        case 200...399:
-                            let decoder = JSONDecoder()
-                            let body = try decoder.decode(T.self, from: value.data)
-                            continuation.resume(returning: body)
-                        case 400...599:
-                            let decoder = JSONDecoder()
-                            let errorBody = try decoder.decode(ErrorResponse.self, from: value.data)
-                            let apiError = APIError.network(statusCode: response.statusCode, response: errorBody)
-                            print("🚨 APIError 발생: statusCode \(response.statusCode)")
-                            continuation.resume(throwing: apiError)
-                        default:
-                            throw NSError(domain: "알 수 없는 오류, errorCode: \(response.statusCode)", code: response.statusCode)
-                        }
-                    } catch let error {
-                        if let error = error as? APIError {
-                            continuation.resume(throwing: error)
-                        } else {
-                            print("🚨 정의되지 않은 에러 발생: \(error.localizedDescription)")
-                            continuation.resume(throwing: error)
-                        }
-                    }
+                    continuation.resume(with: Result { try self.decodeAppResponse(value) })
                 case .failure(let error):
-                    if case MoyaError.underlying(let error, _) = error,
-                       case AFError.requestRetryFailed(let retryError, _) = error,
-                       let retryError = retryError as? APIError,
-                       retryError == APIError.tokenReissuanceFailed {
-                        continuation.resume(throwing: retryError)
-                    } else {
-                        continuation.resume(throwing: error)
-                    }
+                    continuation.resume(throwing: self.mapRequestError(error))
                 }
             }
             self.cancellable = cancellable
@@ -352,20 +269,49 @@ extension BaseService {
 
                 switch response {
                 case .success(let value):
-                    continuation.resume(returning: value.statusCode)
+                    continuation.resume(with: Result {
+                        try self.validateAppResponse(value)
+                        return value.statusCode
+                    })
                 case .failure(let error):
-                    if case MoyaError.underlying(let error, _) = error,
-                       case AFError.requestRetryFailed(let retryError, _) = error,
-                       let retryError = retryError as? APIError,
-                       retryError == APIError.tokenReissuanceFailed {
-                        continuation.resume(throwing: retryError)
-                    } else {
-                        continuation.resume(throwing: error)
-                    }
+                    continuation.resume(throwing: self.mapRequestError(error))
                 }
             }
 
             self.cancellable = cancellable
         }
+    }
+}
+
+// MARK: - Response Handling
+
+private extension BaseService {
+    func validateAppResponse(_ response: Response) throws {
+        guard !(200..<300 ~= response.statusCode) else { return }
+        
+        let body = try JSONDecoder().decode(ErrorResponse.self, from: response.data)
+        throw APIError.network(statusCode: response.statusCode, response: body)
+    }
+    
+    /// 공통 응답 형식에서 data만 꺼낸다
+    func decodeAppResponse<T: Decodable>(_ response: Response) throws -> T {
+        try validateAppResponse(response)
+        return try JSONDecoder().decode(BaseEntity<T>.self, from: response.data).data
+    }
+    
+    func mapRequestError(_ error: MoyaError) -> Error {
+        if case .underlying(let underlyingError, _) = error,
+           case AFError.requestRetryFailed(let retryError, _) = underlyingError,
+           let retryError = retryError as? APIError,
+           retryError == APIError.tokenReissuanceFailed {
+            return retryError
+        }
+        
+        if let response = error.response,
+           let body = try? JSONDecoder().decode(ErrorResponse.self, from: response.data) {
+            return APIError.network(statusCode: response.statusCode, response: body)
+        }
+        
+        return error
     }
 }
