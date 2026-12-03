@@ -40,7 +40,11 @@ extension SoptletterRepository: SoptletterRepositoryInterface {
     }
     
     public func deleteMessage(messageId: Int, topicId: Int) async throws {
-        try await soptletterService.deleteMessage(messageId: messageId, topicId: topicId)
+        do {
+            try await soptletterService.deleteMessage(messageId: messageId, topicId: topicId)
+        } catch APIError.network(let statusCode, _) where statusCode == 404 {
+            throw SoptletterError.notFound
+        }
     }
     
     public func soptletterMessages(topicId: Int, cursor: Int?, size: Int?) async throws -> Domain.SoptletterItemModel {
@@ -74,6 +78,10 @@ extension SoptletterRepository: SoptletterRepositoryInterface {
     }
     
     public func soptletterMessage(messageId: Int, topicId: Int) async throws -> SoptletterDetailMessageModel {
-        return try await soptletterService.soptletterMessage(messageId: messageId, topicId: topicId).toDomain()
+        do {
+            return try await soptletterService.soptletterMessage(messageId: messageId, topicId: topicId).toDomain()
+        } catch APIError.network(let statusCode, _) where statusCode == 404 {
+            throw SoptletterError.notFound
+        }
     }
 }

@@ -10,4 +10,5 @@ import Foundation
 
 public enum SoptletterError: Error {
     case invalidContent
+    case notFound
 }

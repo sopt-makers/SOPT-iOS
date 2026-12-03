@@ -32,6 +32,7 @@ public final class SoptletterDetailViewModel: SoptletterDetailViewModelType {
         let soptletterMessage = PassthroughSubject<SoptletterDetailMessageModel, Never>()
         let soptletterEditCompleted = PassthroughSubject<Void, Never>()
         let soptletterDeleteCompleted = PassthroughSubject<Void, Never>()
+        let soptletterNotFound = PassthroughSubject<Void, Never>()
         let soptletterLikeFailed = PassthroughSubject<Bool, Never>()
     }
     
@@ -155,6 +156,10 @@ extension SoptletterDetailViewModel {
                 }
             } catch is CancellationError {
                 return
+            } catch SoptletterError.notFound {
+                await MainActor.run {
+                    ToastUtils.showMDSToast(type: .error, text: I18N.Soptletter.Detail.deleteFailed)
+                }
             } catch {
                 await MainActor.run { self.onError?() }
             }
@@ -170,6 +175,11 @@ extension SoptletterDetailViewModel {
                 await MainActor.run { output.soptletterMessage.send(messages) }
             } catch is CancellationError {
                 return
+            } catch SoptletterError.notFound {
+                await MainActor.run {
+                    output.soptletterNotFound.send()
+                    self.onDeleteCompleted?() // 목록에서 사라지도록 새로고침
+                }
             } catch {
                 await MainActor.run { self.onError?() }
             }
