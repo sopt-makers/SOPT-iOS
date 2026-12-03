@@ -219,11 +219,17 @@ extension BaseService {
 // MARK: - Response Handling
 
 private extension BaseService {
+    /// 에러 디코딩에 실패하면 상태코드만 전달
+    func makeAPIError(_ response: Response) -> APIError {
+        let body = (try? JSONDecoder().decode(ErrorResponse.self, from: response.data))
+            ?? ErrorResponse(success: false, message: "")
+        return .network(statusCode: response.statusCode, response: body)
+    }
+
     func validateAppResponse(_ response: Response) throws {
         guard !(200..<300 ~= response.statusCode) else { return }
-        
-        let body = try JSONDecoder().decode(ErrorResponse.self, from: response.data)
-        throw APIError.network(statusCode: response.statusCode, response: body)
+
+        throw makeAPIError(response)
     }
     
     /// 공통 응답 형식에서 data만 꺼낸다
@@ -240,9 +246,8 @@ private extension BaseService {
             return retryError
         }
         
-        if let response = error.response,
-           let body = try? JSONDecoder().decode(ErrorResponse.self, from: response.data) {
-            return APIError.network(statusCode: response.statusCode, response: body)
+        if let response = error.response {
+            return makeAPIError(response)
         }
         
         return error
