@@ -564,7 +564,6 @@ public struct I18N {
             public static let deleteAlertDescription = "해당 솝레터가 영구적으로 삭제되어요.\n그래도 삭제하시겠어요?"
             public static let deleteButtonTitle = "삭제"
             public static let cannotLikeOwnMessage = "내가 작성한 솝레터에는 좋아요를 누를 수 없어요."
-            public static let deleteFailed = "일시적인 오류가 발생했어요."
             public static let messageUnavailable = "삭제되었거나 볼 수 없는 메시지예요"
         }
     }

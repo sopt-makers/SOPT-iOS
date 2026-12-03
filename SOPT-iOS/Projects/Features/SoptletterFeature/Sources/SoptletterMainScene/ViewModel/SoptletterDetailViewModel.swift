@@ -158,7 +158,8 @@ extension SoptletterDetailViewModel {
                 return
             } catch SoptletterError.notFound {
                 await MainActor.run {
-                    ToastUtils.showMDSToast(type: .error, text: I18N.Soptletter.Detail.deleteFailed)
+                    output.soptletterNotFound.send()
+                    self.onDeleteCompleted?()
                 }
             } catch {
                 await MainActor.run { self.onError?() }
@@ -178,7 +179,7 @@ extension SoptletterDetailViewModel {
             } catch SoptletterError.notFound {
                 await MainActor.run {
                     output.soptletterNotFound.send()
-                    self.onDeleteCompleted?() // 목록에서 사라지도록 새로고침
+                    self.onDeleteCompleted?()
                 }
             } catch {
                 await MainActor.run { self.onError?() }
