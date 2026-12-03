@@ -23,7 +23,6 @@ public enum UserAPI {
     case fetchActiveGenerationStatus
     case getNotificationSettingsInDetail
     case optInPushNotificationInDetail(notificationSettings: DetailNotificationOptInEntity)
-    case hotboard
     case fetchSoptlogInfo
     @available(*, deprecated, message: "API 문서상으로 deprecated되어 확인 필요")
     case fetchAppjamInfo
@@ -52,8 +51,6 @@ extension UserAPI: BaseAPI {
             return "/opt-in/detail"
         case .optInPushNotificationInDetail:
             return "/opt-in/detail"
-        case .hotboard:
-            return "playground/hot-post"
         case .fetchSoptlogInfo:
             return "my-sopt-log"
         case .fetchAppjamInfo:
@@ -66,7 +63,7 @@ extension UserAPI: BaseAPI {
     // MARK: - Method
     public var method: Moya.Method {
         switch self {
-        case .getUserMainInfo, .fetchSoptampUser, .fetchActiveGenerationStatus, .getNotificationSettingsInDetail, .hotboard, .fetchSoptlogInfo, .fetchAppjamInfo:
+        case .getUserMainInfo, .fetchSoptampUser, .fetchActiveGenerationStatus, .getNotificationSettingsInDetail, .fetchSoptlogInfo, .fetchAppjamInfo:
             return .get
         case .editSentence, .optInPushNotificationInDetail:
             return .patch

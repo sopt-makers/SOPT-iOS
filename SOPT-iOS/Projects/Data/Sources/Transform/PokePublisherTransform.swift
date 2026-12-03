@@ -20,11 +20,14 @@ public extension AnyPublisher where Output == PokeUserEntity, Failure == Error {
             
             switch apiError {
             case .network(let statusCode, let response):
-                if statusCode == 400 {
-                    return PokeError.exceedTodayPokeCount(message: response.responseMessage)
+                switch statusCode {
+                case 400:
+                    return PokeError.exceedTodayPokeCount(message: response.message)
+                case 409:
+                    return PokeError.duplicatePoke(message: response.message)
+                default:
+                    return PokeError.unknown(message: response.message)
                 }
-                
-                return PokeError.unknown(message: response.responseMessage)
             default:
                 return PokeError.networkError
             }
