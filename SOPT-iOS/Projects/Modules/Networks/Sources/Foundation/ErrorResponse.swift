@@ -9,6 +9,6 @@
 import Foundation
 
 public struct ErrorResponse: Decodable, Equatable {
-    public let statusCode: String
-    public let responseMessage: String
+    public let success: Bool
+    public let message: String
 }

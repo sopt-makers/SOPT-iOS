@@ -24,7 +24,7 @@ extension NotificationAPI: BaseAPI {
         case .getNotificationList:
             return "/all"
         case .readNotification(let notificationId):
-            guard let notificationId = notificationId else { return "" }
+            guard let notificationId = notificationId else { return "/read" }
             return "/read/\(notificationId)"
         case .getNotificationDetail(let notificationId):
             return "/detail/\(notificationId)"

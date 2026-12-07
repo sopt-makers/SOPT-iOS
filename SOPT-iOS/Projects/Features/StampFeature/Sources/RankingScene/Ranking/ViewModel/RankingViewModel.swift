@@ -60,25 +60,12 @@ extension RankingViewModel {
         
         self.bindOutput(output: output, cancelBag: cancelBag)
         
-        input.viewDidLoad
-            .withUnretained(self)
-            .sink { owner, _ in
-                switch owner.rankingViewType {
-                case .all:
-                    AmplitudeInstance.shared.trackWithUserType(event: .viewAllranking)
-                default:
-                    break
-                }
-            }.store(in: cancelBag)
-        
         input.viewDidLoad.merge(with: input.refreshStarted)
             .withUnretained(self)
             .sink { owner, _ in
                 switch owner.rankingViewType {
-                case .all:
-                    owner.useCase.fetchRankingList(isCurrentGeneration: false)
                 case .currentGeneration:
-                    owner.useCase.fetchRankingList(isCurrentGeneration: true)
+                    owner.useCase.fetchRankingList()
                 case .individualRankingInPart(let part):
                     owner.useCase.fetchRankingList(part: part.uppercasedName())
                 default:
@@ -91,8 +78,6 @@ extension RankingViewModel {
             .sink { owner, _ in
                 owner.useCase.findMyRanking()
                 switch owner.rankingViewType {
-                case .all:
-                    AmplitudeInstance.shared.trackWithUserType(event: .clickAllrankingMyranking)
                 case .individualRankingInPart:
                     AmplitudeInstance.shared.trackWithUserType(event: .clickPartrankingMyranking)
                 default:

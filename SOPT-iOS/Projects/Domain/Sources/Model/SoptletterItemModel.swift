@@ -33,7 +33,7 @@ public struct SoptletterMessageModel {
     public let authorNickname: String
     public let previewContent: String
     public let colorCode: String
-    public let rotationDegree: Int
+    public let rotationDegree: Double
     public let shapeType: String
     public let createdAt: String
     public let updatedAt: String
@@ -41,7 +41,12 @@ public struct SoptletterMessageModel {
     public let likedByMe: Bool
     public let mine: Bool
     
-    public init(messageId: Int, authorNickname: String, previewContent: String, colorCode: String, rotationDegree: Int, shapeType: String, createdAt: String, updatedAt: String, likeCount: Int, likedByMe: Bool, mine: Bool) {
+    public init(
+        messageId: Int, authorNickname: String, previewContent: String,
+        colorCode: String, rotationDegree: Double, shapeType: String,
+        createdAt: String, updatedAt: String,
+        likeCount: Int, likedByMe: Bool, mine: Bool
+    ) {
         self.messageId = messageId
         self.authorNickname = authorNickname
         self.previewContent = previewContent
