@@ -187,19 +187,6 @@ final class DeepLinkParserTests: XCTestCase {
         XCTAssertEqual(deepLinks, expected)
     }
     
-    func test_솝탬프_전체랭킹_딥링크를_파싱한다() {
-        // Given
-        let link = "home/soptamp/entire-ranking"
-        let expected = ["home", "soptamp", "entire-ranking"]
-        
-        // When
-        guard let result = try? parser.parse(with: link) else { return XCTFail() }
-        let deepLinks = result.deepLinks.map { $0.name }
-
-        // Then
-        XCTAssertEqual(deepLinks, expected)
-    }
-    
     func test_콕찌르기_알림리스트_딥링크를_파싱한다() {
         // Given
         let link = "home/poke/notification-list"

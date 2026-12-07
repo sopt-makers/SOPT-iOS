@@ -13,7 +13,7 @@ import Core
 
 public struct SoptampDeepLink: DeepLinkExecutable {
     public let name = "soptamp"
-    public let children: [DeepLinkExecutable] = [SoptampEntireRankingDeepLink(), SoptampCurrentGenerationRankingDeepLink(), SoptampEntirePartRankingDeepLink()]
+    public let children: [DeepLinkExecutable] = [SoptampCurrentGenerationRankingDeepLink(), SoptampEntirePartRankingDeepLink()]
     public var isDestination: Bool = false
 
     public func execute(with coordinator: Coordinator, queryItems: [URLQueryItem]?) -> Coordinator? {

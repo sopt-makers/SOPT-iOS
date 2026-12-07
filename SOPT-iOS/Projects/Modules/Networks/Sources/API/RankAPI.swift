@@ -12,7 +12,6 @@ import Alamofire
 import Moya
 
 public enum RankAPI {
-  case rank
   case currentRank
   case rankDetail(userName: String)
   case rankPart
@@ -26,8 +25,6 @@ extension RankAPI: BaseAPI {
   // MARK: - Path
   public var path: String {
     switch self {
-    case .rank:
-      return ""
     case .currentRank:
       return "/current"
     case .rankDetail:

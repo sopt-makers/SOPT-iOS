@@ -11,7 +11,7 @@ import Combine
 import Core
 
 public protocol RankingUseCase {
-  func fetchRankingList(isCurrentGeneration: Bool)
+  func fetchRankingList()
   func fetchRankingList(part: String)
   func findMyRanking()
   func fetchPartRanking()
@@ -35,9 +35,9 @@ public class DefaultRankingUseCase {
 }
 
 extension DefaultRankingUseCase: RankingUseCase {
-  public func fetchRankingList(isCurrentGeneration: Bool) {
+  public func fetchRankingList() {
     self.repository
-      .fetchRankingListModel(isCurrentGeneration: isCurrentGeneration)
+      .fetchRankingListModel()
       .map { model in
         var newModel = model
         let myRankingIndex = self.findMyRankingIndex(model: model)
