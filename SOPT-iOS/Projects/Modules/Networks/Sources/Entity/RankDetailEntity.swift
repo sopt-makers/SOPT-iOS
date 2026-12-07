@@ -19,5 +19,5 @@ public struct UserMission: Codable {
     public let title: String
     public let level: Int
     public let display: Bool
-    public let profileImage: String?
+    public let profileImage: [String]?
 }

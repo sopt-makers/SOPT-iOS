@@ -172,7 +172,7 @@ extension StampCoordinator {
 extension StampCoordinator {
     public func runRankingFlow(rankingViewType: RankingViewType) {
         switch rankingViewType {
-        case .all, .currentGeneration, .individualRankingInPart:
+        case .currentGeneration, .individualRankingInPart:
             showRanking(rankingViewType: rankingViewType)
         case .partRanking:
             showPartRanking(rankingViewType)

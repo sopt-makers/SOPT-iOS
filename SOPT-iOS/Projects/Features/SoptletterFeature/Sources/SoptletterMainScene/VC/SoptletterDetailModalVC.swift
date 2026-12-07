@@ -262,6 +262,15 @@ extension SoptletterDetailModalVC {
                 ToastUtils.showMDSToast(type: .success, text: I18N.Soptletter.Detail.editCompleteToast)
             }.store(in: cancelBag)
 
+        // 메시지가 존재하지 않으면 모달을 닫고 토스트를 띄움
+        output.soptletterNotFound
+            .receive(on: DispatchQueue.main)
+            .withUnretained(self)
+            .sink { owner, _ in
+                owner.dismiss(animated: true)
+                ToastUtils.showMDSToast(type: .alert, text: I18N.Soptletter.Detail.messageUnavailable)
+            }.store(in: cancelBag)
+
         output.soptletterDeleteCompleted
             .receive(on: DispatchQueue.main)
             .withUnretained(self)

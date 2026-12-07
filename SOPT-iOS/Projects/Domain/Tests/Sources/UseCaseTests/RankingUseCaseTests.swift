@@ -33,7 +33,7 @@ class DefaultRankingUseCaseTests: QuickSpec {
                     UserDefaultKeyList.User.soptampName = myUsername
                     
                     // When
-                    useCase.fetchRankingList(isCurrentGeneration: false)
+                    useCase.fetchRankingList()
                     
                     // Then
                     expect(useCase.rankingListModelFetched.value).toEventually(equal(rankingModel))
