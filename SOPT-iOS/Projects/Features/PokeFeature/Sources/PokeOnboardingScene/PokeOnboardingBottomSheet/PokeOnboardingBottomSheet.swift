@@ -41,7 +41,7 @@ public class PokeOnboardingBottomSheet: UIViewController {
     
     private let onboardingImageView = UIImageView().then {
         $0.contentMode = .scaleAspectFit
-        $0.image = DSKitAsset.Assets.iosImgOnboarding.image
+        $0.image = DSKitAsset.Assets.imgOnboarding.image
     }
     
     private let onboardingDescriptionLabel = UILabel().then {
