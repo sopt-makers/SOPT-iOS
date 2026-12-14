@@ -28,7 +28,7 @@ final class HomeCalendarDetailVC: UIViewController {
     
     // TODO: - MDS 적용 후 변경
     private lazy var naviBar = OPNavigationBar(self, type: .oneLeftButton,
-                                               backgroundColor: DSKitAsset.Colors.semanticBackground.color)
+                                               backgroundColor: SemanticColor.Bg.Layer.basement)
         .addMiddleLabel(title: I18N.Home.CalendarDetail.navigationTitle, font: DSKitFontFamily.Suit.medium.font(size: 16))
     
     

@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import MDS
 
 import Core
 import Domain
@@ -45,9 +46,9 @@ enum MissionListCellType {
         switch self {
         case .mission(let level, _):
             switch level {
-            case .levelOne: return DSKitAsset.Colors.soptampPink300.color
-            case .levelTwo: return DSKitAsset.Colors.soptampPurple300.color
-            case .levelThree: return DSKitAsset.Colors.soptampMint300.color
+            case .levelOne: return SemanticColor.Deco.Pink.pink300
+            case .levelTwo: return SemanticColor.Deco.Purple.purple300
+            case .levelThree: return SemanticColor.Deco.Mint.mint300
             case .levelTen: return DSKitAsset.Colors.orange300.color
             }
         }

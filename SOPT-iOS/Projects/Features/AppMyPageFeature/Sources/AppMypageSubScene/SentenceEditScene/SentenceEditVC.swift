@@ -32,7 +32,7 @@ public class SentenceEditVC: UIViewController {
     private lazy var naviBar = OPNavigationBar(
             self,
             type: .oneLeftButton,
-            backgroundColor: DSKitAsset.Colors.black100.color
+            backgroundColor: SemanticColor.Bg.Layer.basement
         )
         .addMiddleLabel(title: I18N.Setting.SentenceEdit.sentenceEdit)
     
@@ -129,7 +129,7 @@ extension SentenceEditVC {
 
 extension SentenceEditVC {
     private func setUI() {
-        self.view.backgroundColor = DSKitAsset.Colors.black100.color
+        self.view.backgroundColor = SemanticColor.Bg.Layer.basement
         self.navigationController?.navigationBar.isHidden = true
     }
     

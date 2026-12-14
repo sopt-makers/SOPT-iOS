@@ -45,7 +45,7 @@ public class STChartRectangleView: UIView {
         let iv = UIImageView()
         iv.contentMode = .scaleAspectFit
         iv.image = DSKitAsset.Assets.icBigStar.image.withRenderingMode(.alwaysTemplate)
-        iv.tintColor = DSKitAsset.Colors.soptampPink300.color
+        iv.tintColor = SemanticColor.Deco.Pink.pink300
         return iv
     }()
     
@@ -95,9 +95,9 @@ public class STChartRectangleView: UIView {
     
     private var pointColor: UIColor {
         switch self.viewLevel {
-        case .rankOne: return DSKitAsset.Colors.soptampPink300.color
+        case .rankOne: return SemanticColor.Deco.Pink.pink300
         case .rankTwo: return DSKitAsset.Colors.green300.color
-        case .rankThree: return DSKitAsset.Colors.soptampPurple300.color
+        case .rankThree: return SemanticColor.Deco.Purple.purple300
         }
     }
 }

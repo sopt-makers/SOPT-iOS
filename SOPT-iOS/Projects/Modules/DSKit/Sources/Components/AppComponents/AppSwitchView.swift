@@ -11,7 +11,6 @@ import UIKit
 public final class AppSwitchView: UISwitch {
     private enum Constant {
         static let tintColor = DSKitAsset.Colors.blue50.color
-        static let disabledColor = DSKitAsset.Colors.gray80.color
     }
     
     public init(

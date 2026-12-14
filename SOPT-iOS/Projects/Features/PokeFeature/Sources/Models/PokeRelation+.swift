@@ -20,7 +20,7 @@ public extension PokeRelation {
             return SemanticColor.Stroke.Secondary.default
             // TODO: - MDS 컬러 추가 후 적용 -> 추후
         case .bestFriend:
-            return DSKitAsset.Colors.information.color
+            return SemanticColor.Fg.Success.default
         case .soulmate:
             return SemanticColor.Stroke.Brand.default
         }

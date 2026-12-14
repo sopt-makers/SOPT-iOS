@@ -40,7 +40,7 @@ final class SelectTopicBottomSheet: UIViewController {
     // MARK: - UI Components
     
     private let sheetContainerView = UIView().then {
-        $0.backgroundColor = DSKitAsset.Colors.gray800.color
+        $0.backgroundColor = SemanticColor.Bg.Neutral.ghost
         $0.layer.cornerRadius = 20
         $0.clipsToBounds = true
     }
@@ -53,7 +53,7 @@ final class SelectTopicBottomSheet: UIViewController {
     
     private let titleLabel = UILabel().then {
         $0.text = I18N.Soptletter.selectTopicText
-        $0.setTypography(Typography.heading3, textColor: DSKitAsset.Colors.gray10.color)
+        $0.setTypography(Typography.heading3, textColor: SemanticColor.Fg.Neutral.bold)
     }
     
     private let tableView = UITableView().then {

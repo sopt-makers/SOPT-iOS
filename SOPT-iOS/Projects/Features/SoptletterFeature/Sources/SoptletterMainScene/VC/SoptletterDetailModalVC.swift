@@ -157,7 +157,7 @@ public final class SoptletterDetailModalVC: UIViewController {
 
     @discardableResult
     func configure(
-        backgroundColor: UIColor = DSKitAsset.Colors.blue50.color,
+        backgroundColor: UIColor,
         name: String,
         content: String,
         date: String,

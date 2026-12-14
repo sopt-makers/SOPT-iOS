@@ -28,16 +28,16 @@ enum SoptampChartStyle: Int {
         switch self {
         case .rankOne: SemanticColor.Fg.Neutral.bold
         case .rankTwo: DSKitAsset.Colors.green300.color
-        case .rankThree: DSKitAsset.Colors.soptampPurple300.color
+        case .rankThree: SemanticColor.Deco.Purple.purple300
         case .otherRank: nil
         }
     }
     
     var backgroundColor: UIColor {
         switch self {
-        case .rankOne: DSKitAsset.Colors.soptampPink300.color
+        case .rankOne: SemanticColor.Deco.Pink.pink300
         case .rankTwo: DSKitAsset.Colors.green300.color
-        case .rankThree: DSKitAsset.Colors.soptampPurple300.color
+        case .rankThree: SemanticColor.Deco.Purple.purple300
         case .otherRank: SemanticColor.Bg.Neutral.default
         }
     }
@@ -66,7 +66,7 @@ public class STPartChartRectangleView: UIView {
     private let starRankView = UIImageView().then {
         $0.contentMode = .scaleAspectFit
         $0.image = DSKitAsset.Assets.icBigStar.image.withRenderingMode(.alwaysTemplate)
-        $0.tintColor = DSKitAsset.Colors.soptampPink300.color
+        $0.tintColor = SemanticColor.Deco.Pink.pink300
     }
     
     private let rankLabel: UILabel = UILabel()

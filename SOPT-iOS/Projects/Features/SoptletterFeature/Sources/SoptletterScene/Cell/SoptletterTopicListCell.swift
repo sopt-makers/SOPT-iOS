@@ -39,7 +39,7 @@ final class SoptletterTopicListCell: UITableViewCell, UITableViewRegisterable {
     }
     
     private let descriptionLabel = UILabel().then {
-        $0.setTypography(Typography.label3, textColor: DSKitAsset.Colors.gray40.color)
+        $0.setTypography(Typography.label3, textColor: SemanticColor.Fg.Neutral.default)
     }
     
     private lazy var hotBadge = MDSTag(text: "HOT🔥", size: .small, shape: .pill, variant: .primary, style: .subtle)
@@ -130,7 +130,7 @@ final class SoptletterTopicListCell: UITableViewCell, UITableViewRegisterable {
         titleLabel.text = title
         titleLabel.setTypography(Typography.label2, textColor: SemanticColor.Fg.Neutral.bold)
         descriptionLabel.text = description
-        descriptionLabel.setTypography(Typography.label3, textColor: DSKitAsset.Colors.gray40.color)
+        descriptionLabel.setTypography(Typography.label3, textColor: SemanticColor.Fg.Neutral.default)
         
         let hasNewCount = count > 0
         let hasBadge = isHot || isNew
