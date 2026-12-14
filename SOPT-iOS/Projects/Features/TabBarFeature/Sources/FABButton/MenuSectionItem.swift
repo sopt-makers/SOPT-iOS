@@ -56,7 +56,7 @@ enum FABMenuSection: CaseIterable, FABMenuSectionProtocol {
                                 icon: DSKitAsset.Assets.icFabBolt.image,
                                 url: ExternalURL.Playground.makeLightGroup),
                 MenuSectionItem(title: I18N.TabBar.GroupAndStudy.writeFeed,
-                                icon: DSKitAsset.Assets.icFabFire.image,
+                                icon: DSKitAsset.Assets.icFire.image,
                                 url: ExternalURL.Playground.makeGroupFeed)
             ]
         case .homepage:

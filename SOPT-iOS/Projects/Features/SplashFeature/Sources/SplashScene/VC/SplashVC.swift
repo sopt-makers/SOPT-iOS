@@ -30,7 +30,7 @@ public class SplashVC: UIViewController {
     // MARK: - UI Components
     
     private let logoImage = UIImageView().then {
-        $0.image = DSKitAsset.Assets.imgLogoBig.image.withRenderingMode(.alwaysOriginal)
+        $0.image = DSKitAsset.Assets.logoSopt.image.withRenderingMode(.alwaysOriginal)
         $0.contentMode = .scaleAspectFit
     }
     
