@@ -55,7 +55,7 @@ extension MainProductCardCVC {
         
         logoImageView.snp.makeConstraints { make in
             make.center.equalTo(logoBackgroundView.snp.center)
-            make.width.lessThanOrEqualTo(54)
+            make.size.equalTo(40)
         }
         
         titleLabel.snp.makeConstraints { make in
@@ -72,5 +72,8 @@ extension MainProductCardCVC {
         self.titleLabel.text = model.title
         self.titleLabel.setTypography(Typography.label3, textColor: SemanticColor.Fg.Neutral.subtle, alignment: .center)
         self.logoImageView.image = model.icon
+        self.logoImageView.snp.updateConstraints { make in
+            make.size.equalTo(model.iconSize)
+        }
     }
 }

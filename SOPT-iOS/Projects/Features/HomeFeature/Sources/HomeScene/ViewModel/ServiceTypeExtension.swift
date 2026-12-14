@@ -10,6 +10,7 @@ import UIKit
 
 import Core
 import DSKit
+import MDS
 
 extension ServiceType {
     var icon: UIImage {
@@ -18,19 +19,32 @@ extension ServiceType {
             return DSKitAsset.Assets.imgHomepage.image
         case .project:
             let userType = UserDefaultKeyList.CoreAuth.getUserType()
-            return userType == .visitor ? DSKitAsset.Assets.imgProjectLogo.image : DSKitAsset.Assets.imgActiveProjectLogo.image
+            let icon: MDSIcon = userType == .visitor ? .folderFilled : .fileTextFilled
+            return icon.image.withTintColor(SemanticColor.Fg.Neutral.subtle)
         case .member:
-            return DSKitAsset.Assets.imgUserLogo.image
+            return MDSIcon.userFilled.image.withTintColor(SemanticColor.Fg.Neutral.subtle)
         case .group:
-            return DSKitAsset.Assets.imgGroupLogo.image
+            return MDSIcon.usersFilled.image.withTintColor(SemanticColor.Fg.Neutral.subtle)
         case .instagram:
-            return DSKitAsset.Assets.imgInstagram.image
+            return MDSIcon.instagramBadgeFilled.image.withTintColor(SemanticColor.Fg.Neutral.subtle)
         case .coffeechat:
             return DSKitAsset.Assets.icCoffeechat.image
         case .youtube:
-            return DSKitAsset.Assets.icYoutube.image
+            return MDSIcon.youtubeFilled.image.withTintColor(SemanticColor.Fg.Neutral.default)
         default:
             return UIImage()
+        }
+    }
+    
+    /// 메인 서비스 카드에 표시할 크기. MDS 아이콘은 여백 없는 24pt 원본이라 크기를 지정합니다.
+    var iconSize: CGFloat {
+        switch self {
+        case .project, .member, .group:
+            return 32
+        case .youtube:
+            return 24
+        default:
+            return 40
         }
     }
     

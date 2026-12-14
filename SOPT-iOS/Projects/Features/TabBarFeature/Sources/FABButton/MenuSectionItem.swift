@@ -12,6 +12,7 @@ import UIKit
 
 import Core
 import DSKit
+import MDS
 
 struct MenuSectionItem {
     var title: String
@@ -44,7 +45,7 @@ enum FABMenuSection: CaseIterable, FABMenuSectionProtocol {
         switch self {
         case .playground:
             return [MenuSectionItem(title: I18N.TabBar.Playground.write,
-                                    icon: DSKitAsset.Assets.icFabPencil.image,
+                                    icon: MDSIcon.writeFilled.image.withTintColor(SemanticColor.Fg.Brand.default),
                                     url: ExternalURL.Playground.feedUpload)]
         case .groupAndStudy:
             return [
@@ -61,7 +62,7 @@ enum FABMenuSection: CaseIterable, FABMenuSectionProtocol {
         case .homepage:
             return [
                 MenuSectionItem(title: I18N.TabBar.Homepage.reviewUpload,
-                                icon: DSKitAsset.Assets.icFabHomepage.image,
+                                icon: MDSIcon.messagePlusFilled.image.withTintColor(SemanticColor.Fg.Neutral.ghost),
                                 url: ExternalURL.Playground.blog),
             ]
         }
