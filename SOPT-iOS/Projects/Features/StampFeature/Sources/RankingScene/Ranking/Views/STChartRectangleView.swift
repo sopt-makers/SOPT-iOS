@@ -10,7 +10,7 @@ import UIKit
 
 import Core
 import DSKit
-import MDS
+@_spi(MDSCatalog) import MDS
 
 import SnapKit
 
@@ -96,7 +96,7 @@ public class STChartRectangleView: UIView {
     private var pointColor: UIColor {
         switch self.viewLevel {
         case .rankOne: return SemanticColor.Deco.Pink.pink300
-        case .rankTwo: return DSKitAsset.Colors.green300.color
+        case .rankTwo: return BaseColor.green300
         case .rankThree: return SemanticColor.Deco.Purple.purple300
         }
     }

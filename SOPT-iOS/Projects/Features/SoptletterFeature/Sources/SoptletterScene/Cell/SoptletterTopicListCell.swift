@@ -50,7 +50,7 @@ final class SoptletterTopicListCell: UITableViewCell, UITableViewRegisterable {
     private lazy var alarmIcon = UIView().then {
         $0.layer.cornerRadius = 6 / 2
         $0.clipsToBounds = true
-        $0.backgroundColor = DSKitAsset.Colors.green400.color
+        $0.backgroundColor = SemanticColor.Fg.Success.default
     }
     
     private let chevronImageView = UIImageView().then {

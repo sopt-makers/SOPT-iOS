@@ -11,7 +11,7 @@ import UIKit
 import Domain
 import Core
 import DSKit
-import MDS
+@_spi(MDSCatalog) import MDS
 
 enum PopularPostsCVCStatus {
     case focusing
@@ -240,9 +240,9 @@ extension DefaultPostCVC {
 
         // 그라데이션 색상 설정
         gradientLayer.colors = [
-            DSKitAsset.Colors.orange300.color.cgColor,
-            DSKitAsset.Colors.orange200.color.cgColor,
-            DSKitAsset.Colors.orange500.color.cgColor
+            BaseColor.orange300.cgColor,
+            BaseColor.orange200.cgColor,
+            BaseColor.orange500.cgColor
         ]
         
         gradientLayer.startPoint = CGPoint(x: 0, y: 0.5)

@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import MDS
+@_spi(MDSCatalog) import MDS
 
 import Core
 import Domain
@@ -49,7 +49,7 @@ enum MissionListCellType {
             case .levelOne: return SemanticColor.Deco.Pink.pink300
             case .levelTwo: return SemanticColor.Deco.Purple.purple300
             case .levelThree: return SemanticColor.Deco.Mint.mint300
-            case .levelTen: return DSKitAsset.Colors.orange300.color
+            case .levelTen: return BaseColor.orange300
             }
         }
     }

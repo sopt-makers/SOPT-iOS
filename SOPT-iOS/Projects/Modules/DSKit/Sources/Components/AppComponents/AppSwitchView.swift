@@ -7,10 +7,11 @@
 //
 
 import UIKit
+@_spi(MDSCatalog) import MDS
 
 public final class AppSwitchView: UISwitch {
     private enum Constant {
-        static let tintColor = DSKitAsset.Colors.blue50.color
+        static let tintColor = BaseColor.blue50
     }
     
     public init(

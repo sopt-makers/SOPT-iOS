@@ -10,7 +10,7 @@ import UIKit
 
 import Core
 import DSKit
-import MDS
+@_spi(MDSCatalog) import MDS
 
 import SnapKit
 
@@ -27,7 +27,7 @@ enum SoptampChartStyle: Int {
     var labelColor: UIColor? {
         switch self {
         case .rankOne: SemanticColor.Fg.Neutral.bold
-        case .rankTwo: DSKitAsset.Colors.green300.color
+        case .rankTwo: BaseColor.green300
         case .rankThree: SemanticColor.Deco.Purple.purple300
         case .otherRank: nil
         }
@@ -36,7 +36,7 @@ enum SoptampChartStyle: Int {
     var backgroundColor: UIColor {
         switch self {
         case .rankOne: SemanticColor.Deco.Pink.pink300
-        case .rankTwo: DSKitAsset.Colors.green300.color
+        case .rankTwo: BaseColor.green300
         case .rankThree: SemanticColor.Deco.Purple.purple300
         case .otherRank: SemanticColor.Bg.Neutral.default
         }
