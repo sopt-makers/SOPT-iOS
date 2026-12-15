@@ -122,7 +122,9 @@ extension AppJamMissionCardCVC {
         profileView.image = nil
         guard !urlString.isEmpty else { return }
 
-        UIImageView().setImage(with: urlString) { [weak self] image in
+        // 로더 크기가 0이면 다운샘플링에 실패하므로 아바타 크기를 지정합니다.
+        let loader = UIImageView(frame: CGRect(origin: .zero, size: profileView.intrinsicContentSize))
+        loader.setImage(with: urlString) { [weak self] image in
             guard self?.profileImageUrl == urlString else { return }
             self?.profileView.image = image
         }
