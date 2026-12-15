@@ -235,18 +235,14 @@ extension ApplicationCoordinator {
 
 extension ApplicationCoordinator {
     @MainActor
-    internal func runTabBarFlow(
-        type: UserType? = nil,
-        initSelectedTabType: TabBarItemType = .home,
-        stampAppjamOverride: Bool? = nil
-    ) async {
+    internal func runTabBarFlow(type: UserType? = nil, initSelectedTabType: TabBarItemType = .home) async {
         defer { bindNotification() }
 
         let tabBarBuilder = TabBarBuilder()
         let userType = type ?? UserDefaultKeyList.CoreAuth.getUserType()
 
         runHomeFlow(type: userType)
-        runStampFlow(appjamOverride: stampAppjamOverride)
+        runStampFlow()
         runPokeFlow()
 
         var candidates: [(type: TabBarItemType, viewController: UIViewController)] = [
@@ -372,13 +368,13 @@ extension ApplicationCoordinator {
 
 extension ApplicationCoordinator {
     @discardableResult
-    internal func runStampFlow(isRouteFromTabBar: Bool = true, appjamOverride: Bool? = nil) -> BaseCoordinator {
+    internal func runStampFlow(isRouteFromTabBar: Bool = true) -> BaseCoordinator {
         let coordinator = StampCoordinator(
             navigationController: stampNavigationController,
             factory: StampBuilder(),
             mypageFactory: MyPageBuilder()
         )
-        coordinator.start(isRouteFromTabBar: isRouteFromTabBar, appjamOverride: appjamOverride)
+        coordinator.start(isRouteFromTabBar: isRouteFromTabBar)
 
         return coordinator
     }

@@ -23,15 +23,13 @@ public struct SoptampDeepLink: DeepLinkExecutable {
             coordinator.tabBarController?.selectedIndex = index
         }
         
-        // /soptamp가 목적지면 서버의 isAppjamMode와 무관하게 솝탬프 화면으로 이동한다.
-        // 하위 딥링크(랭킹 등)가 이어질 때는 기존처럼 서버 값을 따른다.
-        let appjamOverride: Bool? = self.isDestination ? false : nil
-
-        if self.isDestination == true {
+        // 탭바가 이미 있으면 위에서 탭을 선택했으므로 다시 만들지 않는다.
+        // (비동기 응답이 뒤늦게 selectedIndex를 덮어써 사용자가 누른 탭이 바뀌는 경쟁 상태 방지)
+        if self.isDestination == true, coordinator.tabBarController == nil {
             Task { [weak coordinator] in
-                await coordinator?.runTabBarFlow(initSelectedTabType: .soptamp, stampAppjamOverride: appjamOverride)
+                await coordinator?.runTabBarFlow(initSelectedTabType: .soptamp)
             }
         }
-        return coordinator.runStampFlow(appjamOverride: appjamOverride)
+        return coordinator.runStampFlow()
     }
 }
