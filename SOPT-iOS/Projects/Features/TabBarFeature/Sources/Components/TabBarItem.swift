@@ -21,7 +21,7 @@ extension TabBarItemType {
         case .soptamp:
             return DSKitAsset.Assets.icSoptampFilled.image.withRenderingMode(.alwaysTemplate)
         case .poke:
-            return DSKitAsset.Assets.icPokeFilled.image.withRenderingMode(.alwaysTemplate)
+            return MDSIcon.pokeFilled.image.withRenderingMode(.alwaysTemplate)
         case .mypage:
             return MDSIcon.userFilled.image.withRenderingMode(.alwaysTemplate)
         }

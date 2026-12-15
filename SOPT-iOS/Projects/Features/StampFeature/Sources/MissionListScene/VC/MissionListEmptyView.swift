@@ -21,7 +21,7 @@ class MissionListEmptyView: UIView {
     private let emptyImage: UIImageView = {
         let iv = UIImageView()
         iv.contentMode = .scaleAspectFit
-        iv.image = DSKitAsset.Assets.missilnListEmpty.image
+        iv.image = DSKitAsset.Assets.missionListEmpty.image
         return iv
     }()
 

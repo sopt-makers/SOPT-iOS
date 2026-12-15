@@ -40,7 +40,7 @@ public class SignInVC: UIViewController {
     private let containerView = UIView()
     
     private let logoImageView = UIImageView().then {
-        $0.image = DSKitAsset.Assets.imgLogoBig.image
+        $0.image = DSKitAsset.Assets.logoSopt.image
         $0.contentMode = .scaleAspectFit
     }
     

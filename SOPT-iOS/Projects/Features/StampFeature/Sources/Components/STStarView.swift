@@ -73,7 +73,7 @@ extension STStarView {
                 make.size.equalTo(self.starScale)
             }
             imageView.contentMode = .scaleToFill
-            imageView.image = DSKitAsset.Assets.icStar.image.withRenderingMode(.alwaysTemplate)
+            imageView.image = MDSIcon.starFilled.image.withRenderingMode(.alwaysTemplate)
             
             starStackView.addArrangedSubview(imageView)
             starImageArray.append(imageView)

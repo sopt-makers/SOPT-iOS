@@ -8,6 +8,7 @@
 
 import Core
 import DSKit
+import MDS
 
 import UIKit
 
@@ -22,7 +23,7 @@ internal final class WebViewNavigationBar: UIView {
     
     // MARK: LeftButton
     private let leftButton = UIButton().then {
-        $0.setImage(DSKitAsset.Assets.btnArrowLeft.image.withRenderingMode(.alwaysTemplate), for: .normal)
+        $0.setImage(MDSIcon.chevronLeftOutlined.image.withRenderingMode(.alwaysTemplate), for: .normal)
         $0.tintColor = .white
     }
     

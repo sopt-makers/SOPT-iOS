@@ -14,6 +14,10 @@ import MDS
 
 final class AppJamMissionCardCVC: UICollectionViewCell {
 
+    // MARK: - Properties
+
+    private var profileImageUrl: String?
+
     // MARK: - UI Components
 
     private let missionImageView: UIImageView = {
@@ -38,13 +42,7 @@ final class AppJamMissionCardCVC: UICollectionViewCell {
         return label
     }()
 
-    private let profileView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.image = DSKitAsset.Assets.icDefaultProfile.image
-        imageView.layer.cornerRadius = BaseRadius.Base.r12
-        imageView.clipsToBounds = true
-        return imageView
-    }()
+    private let profileView = MDSAvatar(size: 24)
 
     private let userLabel = UILabel()
 
@@ -115,8 +113,20 @@ extension AppJamMissionCardCVC {
 
         missionImageView.setImage(with: model.imageUrl)
 
-        if !model.userProfileImage.isEmpty {
-            profileView.setImage(with: model.userProfileImage)
+        setProfileImage(with: model.userProfileImage)
+    }
+
+    /// 셀이 재사용된 뒤 도착한 이전 이미지는 무시합니다.
+    private func setProfileImage(with urlString: String) {
+        profileImageUrl = urlString
+        profileView.image = nil
+        guard !urlString.isEmpty else { return }
+
+        // 로더 크기가 0이면 다운샘플링에 실패하므로 아바타 크기를 지정합니다.
+        let loader = UIImageView(frame: CGRect(origin: .zero, size: profileView.intrinsicContentSize))
+        loader.setImage(with: urlString) { [weak self] image in
+            guard self?.profileImageUrl == urlString else { return }
+            self?.profileView.image = image
         }
     }
 }

@@ -21,7 +21,7 @@ final class HomeNavigationBar: UIView {
     // MARK: - UI Components
     // TODO: - mds 이미지 추가 필요
     private let logoImageView = UIImageView().then {
-        $0.image = DSKitAsset.Assets.imgLogo.image.withRenderingMode(.alwaysOriginal)
+        $0.image = DSKitAsset.Assets.logoSopt.image.withRenderingMode(.alwaysOriginal)
         $0.contentMode = .scaleToFill
     }
 

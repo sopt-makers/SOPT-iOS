@@ -11,6 +11,7 @@ import UIKit
 import SnapKit
 
 import Core
+import MDS
 
 @frozen
 public enum OPNaviType {
@@ -133,12 +134,12 @@ extension OPNavigationBar {
         
         switch type {
         case .oneLeftButton:
-            leftButton.setImage(DSKitAsset.Assets.opArrowWhite.image , for: .normal)
+            leftButton.setImage(MDSIcon.chevronLeftOutlined.image, for: .normal)
         case .oneRightButton:
-            rightButton.setImage(DSKitAsset.Assets.xMark.image.withTintColor(.white), for: .normal)
+            rightButton.setImage(MDSIcon.xCloseOutlined.image, for: .normal)
         case .bothButtons:
-            leftButton.setImage(DSKitAsset.Assets.opArrowWhite.image, for: .normal)
-            rightButton.setImage(DSKitAsset.Assets.opRefresh.image, for: .normal)
+            leftButton.setImage(MDSIcon.chevronLeftOutlined.image, for: .normal)
+            rightButton.setImage(MDSIcon.refreshOutlined.image, for: .normal)
         case .none:
             break
         }

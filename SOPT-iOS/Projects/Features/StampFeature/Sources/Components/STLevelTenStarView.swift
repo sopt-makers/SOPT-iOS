@@ -20,7 +20,7 @@ final class STLevelTenStarView: UIView {
     // MARK: - UI Components
 
     private let starImageView = UIImageView().then {
-        $0.image = DSKitAsset.Assets.icStar.image.withRenderingMode(.alwaysTemplate)
+        $0.image = MDSIcon.starFilled.image.withRenderingMode(.alwaysTemplate)
         $0.tintColor = SemanticColor.Fg.Brand.default
     }
 

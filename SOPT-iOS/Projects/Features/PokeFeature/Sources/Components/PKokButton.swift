@@ -55,8 +55,7 @@ public final class PKokButton: UIButton {
     }
     
     private func setIcon() {
-        // TODO: - MDS에 추가하기
-        let icon = DSKitAsset.Assets.icKok.image
+        let icon = MDSIcon.pokeOutlined.image
         self.setImage(icon.withTintColor(SemanticColor.Fg.Neutral.inverse), for: .normal)
         self.setImage(icon.withTintColor(SemanticColor.Fg.Neutral.Default.disabled), for: .disabled)
     }

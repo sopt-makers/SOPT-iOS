@@ -139,7 +139,7 @@ extension AppMyPageVC {
             case .soptlogSoptampPreview:
                 cell.configure(icon: DSKitAsset.Assets.icThumb.image, iconSize: 21, title: I18N.Soptlog.soptamp, count: self.soptlogData?.soptampCount ?? 0)
             case .soptlogPokePreview:
-                cell.configure(icon: DSKitAsset.Assets.icPokeFilled.image.withRenderingMode(.alwaysTemplate), iconSize: 24, title: I18N.Soptlog.poke, count: self.soptlogData?.totalPokeCount ?? 0)
+                cell.configure(icon: MDSIcon.pokeFilled.image.withRenderingMode(.alwaysTemplate), iconSize: 24, title: I18N.Soptlog.poke, count: self.soptlogData?.totalPokeCount ?? 0)
             default:
                 break
             }

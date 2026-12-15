@@ -58,6 +58,7 @@ extension AppJamRankingHeaderView {
         titleImage.snp.makeConstraints { make in
             make.leading.equalTo(titleLabel.snp.trailing).offset(1)
             make.centerY.equalTo(titleLabel.snp.centerY)
+            make.size.equalTo(20)
         }
 
         subtitleLabel.snp.makeConstraints { make in

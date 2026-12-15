@@ -28,11 +28,11 @@ extension AttendanceStepType {
         case .unCheck:
             return DSKitAsset.Assets.opAttendNo.image
         case .tardy:
-            return DSKitAsset.Assets.opAttendLate.image
+            return MDSIcon.alertCircleOutlined.image
         case .done:
-            return DSKitAsset.Assets.opAttendDone.image
+            return MDSIcon.checkCircleOutlined.image
         case .absent:
-            return DSKitAsset.Assets.opAttendAbsent.image
+            return MDSIcon.xCircleOutlined.image
         }
     }
 

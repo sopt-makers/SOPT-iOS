@@ -25,7 +25,7 @@ public final class UserNotFoundVC: UIViewController, UserNotFoundRoutingTrigger 
     // MARK: - UI Components
     
     private let imageView = UIImageView().then {
-        $0.image = DSKitAsset.Assets.imgLogoBig.image
+        $0.image = DSKitAsset.Assets.logoSopt.image
         $0.contentMode = .scaleAspectFit
     }
     
