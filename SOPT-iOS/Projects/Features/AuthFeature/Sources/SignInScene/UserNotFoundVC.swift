@@ -12,6 +12,7 @@ import BaseFeatureDependency
 import Core
 import DSKit
 import MDS
+import Then
 
 public final class UserNotFoundVC: UIViewController, UserNotFoundRoutingTrigger {
 

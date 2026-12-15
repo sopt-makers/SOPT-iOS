@@ -12,6 +12,7 @@ import UIKit
 import Core
 import Domain
 import MDS
+import Then
 
 public final class PokeOnboardingSectionView: UIView {
   private enum Metric {

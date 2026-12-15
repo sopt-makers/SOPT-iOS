@@ -14,6 +14,7 @@ import UIKit
 import WebKit
 
 import SnapKit
+import Then
 
 public protocol SOPTWebViewControllable: AnyObject {
     var vc: UIViewController { get }

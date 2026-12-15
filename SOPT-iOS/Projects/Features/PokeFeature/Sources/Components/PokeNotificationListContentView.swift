@@ -11,6 +11,7 @@ import MDS
 
 import UIKit
 import Domain
+import Then
 
 final public class PokeNotificationListContentView: UIView, PokeCompatible {
   private enum Metrics {

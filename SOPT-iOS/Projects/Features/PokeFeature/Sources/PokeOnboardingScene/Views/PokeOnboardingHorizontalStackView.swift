@@ -11,6 +11,7 @@ import UIKit
 
 import Core
 import Domain
+import Then
 
 public final class PokeOnboardingHorizontalStackView: UIView {
   

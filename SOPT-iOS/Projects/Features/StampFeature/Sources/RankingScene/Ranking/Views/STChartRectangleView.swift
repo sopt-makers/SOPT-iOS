@@ -13,6 +13,7 @@ import DSKit
 @_spi(MDSCatalog) import MDS
 
 import SnapKit
+import Then
 
 public enum RectangleViewRank {
     case rankOne

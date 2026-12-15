@@ -9,6 +9,7 @@
 import UIKit
 
 import MDS
+import Then
 
 final class MyPageSectionBackgroundView: UICollectionReusableView {
     
