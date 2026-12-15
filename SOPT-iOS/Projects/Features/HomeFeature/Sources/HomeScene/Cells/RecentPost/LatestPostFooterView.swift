@@ -12,6 +12,7 @@ import Combine
 import Core
 import DSKit
 import MDS
+import Then
 
 final class LatestPostFooterView: UICollectionReusableView {
     

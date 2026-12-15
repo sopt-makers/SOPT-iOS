@@ -10,7 +10,6 @@ import SwiftUI
 import UIKit
 
 import MDS
-import DSKit
 
 struct OfficialNotificationDetailView: View {
     @StateObject var viewModel: OfficialNotificationDetailViewModel
@@ -167,7 +166,7 @@ struct FooterView: View {
     
     private var checkedMemberCountText: some View {
         let count = Text("4명")
-            .foregroundColor(Color(uiColor: DSKitAsset.Colors.blue300.color))
+            .foregroundColor(Color(uiColor: SemanticColor.Fg.Information.default))
 
         return Text("\(count)이 확인했어요")
             .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.bold))
@@ -179,13 +178,13 @@ struct FooterView: View {
             HStack(spacing: 2) {
                 Text("확인한 멤버 보기")
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: DSKitAsset.Colors.gray200.color))
+                    .foregroundStyle(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
                 
                 Image(uiImage: MDSIcon.chevronRightOutlined.image)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 16, height: 16)
-                    .foregroundStyle(Color(uiColor: DSKitAsset.Colors.gray200.color))
+                    .foregroundStyle(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
             }
         }
     }

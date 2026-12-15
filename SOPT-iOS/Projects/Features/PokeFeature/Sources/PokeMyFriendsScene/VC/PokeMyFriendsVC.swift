@@ -18,6 +18,7 @@ import MDS
 
 import BaseFeatureDependency
 import PokeFeatureInterface
+import Then
 
 public final class PokeMyFriendsVC: UIViewController {
     

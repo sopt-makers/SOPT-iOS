@@ -11,6 +11,7 @@ import Combine
 
 import Core
 import Domain
+import Then
 
 public final class PokeFriendsSectionGroupView: UIView {
     

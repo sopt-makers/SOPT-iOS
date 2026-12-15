@@ -15,6 +15,7 @@ import Domain
 import MDS
 
 import SnapKit
+import Then
 
 public final class PokeOnboardingVC: UIViewController {
     // MARK: - Constants

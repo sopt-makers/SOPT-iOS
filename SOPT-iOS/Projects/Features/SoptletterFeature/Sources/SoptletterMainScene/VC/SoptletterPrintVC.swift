@@ -13,7 +13,7 @@ import SnapKit
 
 import BaseFeatureDependency
 import Core
-import DSKit
+import Then
 import MDS
 import Domain
 

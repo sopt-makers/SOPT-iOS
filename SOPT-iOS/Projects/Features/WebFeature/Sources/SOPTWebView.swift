@@ -7,7 +7,8 @@
 //
 
 import Core
-import DSKit
+import MDS
+import Then
 
 import UIKit
 import WebKit
@@ -76,10 +77,10 @@ public final class SOPTWebView: UIViewController, SOPTWebViewControllable {
             $0.allowsBackForwardNavigationGestures = config.allowsBackForwardNavigationGestures
             $0.customUserAgent = "SOPT-iOS"
             $0.isOpaque = true
-            $0.backgroundColor = DSKitAsset.Colors.black100.color
-            $0.scrollView.backgroundColor = DSKitAsset.Colors.black100.color
+            $0.backgroundColor = SemanticColor.Bg.Layer.basement
+            $0.scrollView.backgroundColor = SemanticColor.Bg.Layer.basement
             if #available(iOS 15.0, *) {
-                $0.underPageBackgroundColor = DSKitAsset.Colors.black100.color
+                $0.underPageBackgroundColor = SemanticColor.Bg.Layer.basement
             }
             $0.alpha = 0
 
@@ -100,7 +101,7 @@ public final class SOPTWebView: UIViewController, SOPTWebViewControllable {
     public override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.view.backgroundColor = DSKitAsset.Colors.black100.color
+        self.view.backgroundColor = SemanticColor.Bg.Layer.basement
         
         downloadManager.webVC = self
         self.initializeViews()

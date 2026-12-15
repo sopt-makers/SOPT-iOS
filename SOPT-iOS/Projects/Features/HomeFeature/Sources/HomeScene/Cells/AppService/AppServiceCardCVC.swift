@@ -11,6 +11,7 @@ import UIKit
 import Core
 import Domain
 import MDS
+import Then
 
 final class AppServiceCardCVC: UICollectionViewCell {
     

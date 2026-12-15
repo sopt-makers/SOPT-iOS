@@ -11,6 +11,7 @@ import UIKit
 
 import Core
 import MDS
+import Then
 
 final class MissionInfoView: UIView {
     private lazy var clapStackView = UIStackView()

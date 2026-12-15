@@ -16,6 +16,7 @@ import MDS
 
 import BaseFeatureDependency
 import AppMyPageFeatureInterface
+import Then
 
 public class WithdrawalVC: UIViewController {
     
@@ -35,7 +36,7 @@ public class WithdrawalVC: UIViewController {
     private lazy var naviBar = OPNavigationBar(
             self,
             type: .oneLeftButton,
-            backgroundColor: DSKitAsset.Colors.black100.color
+            backgroundColor: SemanticColor.Bg.Layer.basement
         )
         .addMiddleLabel(title: I18N.Setting.Withdrawal.withdrawal)
     

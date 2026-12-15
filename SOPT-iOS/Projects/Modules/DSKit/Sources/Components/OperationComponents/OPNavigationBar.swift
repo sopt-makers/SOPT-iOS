@@ -46,7 +46,7 @@ public final class OPNavigationBar: UIView {
 
     // MARK: - initialization
     
-    public init(_ vc: UIViewController, type: OPNaviType, backgroundColor: UIColor = DSKitAsset.Colors.black100.color, ignoreLeftButtonAction: Bool = false) {
+    public init(_ vc: UIViewController, type: OPNaviType, backgroundColor: UIColor = SemanticColor.Bg.Layer.basement, ignoreLeftButtonAction: Bool = false) {
         super.init(frame: .zero)
         self.vc = vc
         self.setUI(type, backgroundColor: backgroundColor)

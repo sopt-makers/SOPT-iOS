@@ -11,11 +11,13 @@
 // MDS 지면은 따로 없어 구현하지 않았습니다.
 
 import UIKit
+import MDS
 import Combine
 
 import Core
 
 import DSKit
+import Then
 
 public final class NotificationSettingsListItemView: UIView {
     private enum Metric {
@@ -30,7 +32,7 @@ public final class NotificationSettingsListItemView: UIView {
     }
     
     private let titleLabel = UILabel().then {
-        $0.textColor = DSKitAsset.Colors.white.color
+        $0.textColor = SemanticColor.Fg.Neutral.bold
         $0.font = DSKitFontFamily.Suit.medium.font(size: 16)
     }
     

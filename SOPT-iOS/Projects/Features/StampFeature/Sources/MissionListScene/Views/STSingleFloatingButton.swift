@@ -10,6 +10,7 @@ import UIKit
 
 import Core
 import MDS
+import Then
 
 final class STSingleFloatingButton: UIView {
 

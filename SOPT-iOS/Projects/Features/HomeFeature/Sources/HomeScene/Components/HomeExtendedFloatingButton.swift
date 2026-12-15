@@ -11,7 +11,8 @@ import Combine
 
 import Core
 import DSKit
-import MDS
+@_spi(MDSCatalog) import MDS
+import Then
 
 final class HomeFloatingButton: UIView {
 
@@ -47,7 +48,7 @@ final class HomeFloatingButton: UIView {
     }
     
     private let collapsedTitle = UILabel().then {
-        $0.setTypography(Typography.label4, textColor: DSKitAsset.Colors.orange800.color)
+        $0.setTypography(Typography.label4, textColor: BaseColor.orange800)
     }
     
     private let collapsedSubTitle = UILabel().then {
@@ -194,12 +195,12 @@ extension HomeFloatingButton {
         extendedTitle.text = model.extenedFloatingButton.title
         extendedTitle.setTypography(Typography.heading4, textColor: SemanticColor.Fg.Neutral.inverse)
         extendedSubTitle.text = model.extenedFloatingButton.subTitle
-        extendedSubTitle.setTypography(Typography.label4, textColor: DSKitAsset.Colors.orange700.color)
+        extendedSubTitle.setTypography(Typography.label4, textColor: BaseColor.orange700)
         actionButton.setTitle(model.actionButtonName, for: .normal)
         
         // 접힘 버튼 속성
         collapsedTitle.text = model.collapsedFloatingButton.subTitle
-        collapsedTitle.setTypography(Typography.label4, textColor: DSKitAsset.Colors.orange800.color)
+        collapsedTitle.setTypography(Typography.label4, textColor: BaseColor.orange800)
         collapsedSubTitle.text = model.actionButtonName
         collapsedSubTitle.setTypography(Typography.label3, textColor: SemanticColor.Fg.Neutral.inverse)
     }

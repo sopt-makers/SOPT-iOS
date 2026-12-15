@@ -6,6 +6,7 @@
 //
 
 import UIKit
+@_spi(MDSCatalog) import MDS
 
 import Core
 
@@ -19,7 +20,7 @@ public class Toast {
         let toastContainer = UIView()
         let toastLabel = UILabel()
         
-        toastContainer.backgroundColor = DSKitAsset.Colors.soptampGray600.color
+        toastContainer.backgroundColor = BaseColor.gray400
         toastContainer.alpha = 1
         toastContainer.layer.cornerRadius = 10
         toastContainer.clipsToBounds = true

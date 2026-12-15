@@ -12,6 +12,7 @@ import Combine
 import Core
 import MDS
 import Domain
+import Then
 
 public final class ProfileCardGroupView: UIView, PokeCompatible {
 

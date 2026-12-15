@@ -10,7 +10,6 @@ import UIKit
 
 import Core
 import Combine
-import DSKit
 import MDS
 
 public final class OAuthView: UIView {

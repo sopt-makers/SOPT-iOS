@@ -16,6 +16,7 @@ import DSKit
 import MDS
 
 import SnapKit
+import Then
 
 public final class PokeNotificationViewController: UIViewController {
     private enum Metric {

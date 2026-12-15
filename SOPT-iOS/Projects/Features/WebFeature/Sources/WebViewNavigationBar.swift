@@ -7,7 +7,7 @@
 //
 
 import Core
-import DSKit
+import Then
 import MDS
 
 import UIKit

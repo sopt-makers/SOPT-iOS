@@ -12,6 +12,7 @@ import Domain
 import Core
 import DSKit
 import MDS
+import Then
 
 final class SurveyCVC: UICollectionViewCell {
     

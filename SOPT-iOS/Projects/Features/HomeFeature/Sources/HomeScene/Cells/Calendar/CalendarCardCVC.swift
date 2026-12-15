@@ -11,6 +11,7 @@ import UIKit
 import Domain
 import Core
 import MDS
+import Then
 
 final class CalendarCardCVC: UICollectionViewCell {
     

@@ -41,7 +41,7 @@ public final class AppMyPageVC: UIViewController {
     private lazy var navigationBar = OPNavigationBar(
         self,
         type: .none,
-        backgroundColor: DSKitAsset.Colors.black100.color,
+        backgroundColor: SemanticColor.Bg.Layer.basement,
         ignoreLeftButtonAction: true
     )
         .addMiddleLabel(title: I18N.MyPage.title)

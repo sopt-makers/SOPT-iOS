@@ -10,6 +10,7 @@ import Core
 import MDS
 
 import UIKit
+import Then
 
 internal final class PokeOnboardingNavigationBar: UIView {
     private enum Metric {

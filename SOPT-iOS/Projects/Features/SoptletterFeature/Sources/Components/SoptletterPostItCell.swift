@@ -14,6 +14,7 @@ import DSKit
 import MDS
 
 import SnapKit
+import Then
 
 final class SoptletterPostItCell: UICollectionViewCell, UICollectionViewRegisterable {
 

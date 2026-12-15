@@ -11,6 +11,7 @@
 // MDS 지면은 따로 없어 구현하지 않았습니다.
 
 import UIKit
+import MDS
 import Combine
 
 import SnapKit
@@ -38,14 +39,14 @@ public final class NotificationSettingByFeaturesVC: UIViewController {
     private lazy var navigationBar = OPNavigationBar(
         self,
         type: .oneLeftButton,
-        backgroundColor: DSKitAsset.Colors.black100.color,
+        backgroundColor: SemanticColor.Bg.Layer.basement,
         ignoreLeftButtonAction: true
     )
         .addMiddleLabel(title: I18N.NotificationSettingsByFeature.navigationTitle)
     
     private let headerView = UIView()
     private let headerLabel = UILabel().then {
-        $0.textColor = DSKitAsset.Colors.gray80.color
+        $0.textColor = SemanticColor.Fg.Neutral.subtle
         $0.font = DSKitFontFamily.Suit.medium.font(size: 12)
         $0.text = I18N.NotificationSettingsByFeature.notificationSectionDescrition
     }
@@ -94,7 +95,7 @@ public final class NotificationSettingByFeaturesVC: UIViewController {
         super.viewDidLoad()
                 
         self.navigationController?.navigationBar.isHidden = true
-        self.view.backgroundColor = DSKitAsset.Colors.black100.color
+        self.view.backgroundColor = SemanticColor.Bg.Layer.basement
         
         self.setupLayouts()
         self.setupConstraints()
