@@ -33,6 +33,8 @@ public class MissionListViewModel: MissionListViewModelType {
     private var cancelBag = CancelBag()
     public var missionListsceneType: MissionListSceneType!
     private var isAppjamMode: Bool?
+    /// 딥링크로 앱잼/솝탬프 화면이 지정된 경우의 값. nil이면 서버의 `isAppjamMode`를 따른다.
+    private let isAppjamOverride: Bool?
     private var missionTypeSelected: CurrentValueSubject<MissionListFetchType, Never>!
     
     // MARK: - Inputs
@@ -66,10 +68,12 @@ public class MissionListViewModel: MissionListViewModelType {
     
     public init(useCase: MissionListUseCase,
                 sceneType: MissionListSceneType,
+                isAppjamOverride: Bool? = nil,
                 coordinator: Coordinator
     ) {
         self.useCase = useCase
         self.missionListsceneType = sceneType
+        self.isAppjamOverride = isAppjamOverride
         self.coordinator = coordinator
     }
 }
@@ -87,7 +91,7 @@ extension MissionListViewModel {
                 owner.useCase.updateCurrentSoptampUserInfo()
                 if case .default = owner.missionListsceneType {
                     output.isLoading = true
-                    let isAppjamMode = owner.useCase.fetchIsAppjamMode()
+                    let isAppjamMode = owner.isAppjamOverride ?? owner.useCase.fetchIsAppjamMode()
                     owner.isAppjamMode = isAppjamMode
                     output.isAppjamMode = isAppjamMode
                 }

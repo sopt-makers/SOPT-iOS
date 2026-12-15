@@ -39,8 +39,9 @@ public final class StampCoordinator: BaseCoordinator {
 
     // MARK: - Coordinator Life Cycle
 
-    public func start(isRouteFromTabBar: Bool = true) {
-        showMissionList(sceneType: .default, isRouteFromTabBar: isRouteFromTabBar)
+    /// - Parameter appjamOverride: 딥링크로 앱잼/솝탬프 화면을 직접 지정할 때 사용합니다. nil이면 서버의 `isAppjamMode` 값을 따릅니다.
+    public func start(isRouteFromTabBar: Bool = true, appjamOverride: Bool? = nil) {
+        showMissionList(sceneType: .default, isRouteFromTabBar: isRouteFromTabBar, appjamOverride: appjamOverride)
     }
 
     public override func start() {
@@ -49,8 +50,13 @@ public final class StampCoordinator: BaseCoordinator {
 
     // MARK: - Navigation
 
-    private func showMissionList(sceneType: MissionListSceneType, isRouteFromTabBar: Bool) {
-        var missionList = factory.makeMissionListVC(sceneType: sceneType, isRouteFromTabBar: isRouteFromTabBar, coordinator: self)
+    private func showMissionList(sceneType: MissionListSceneType, isRouteFromTabBar: Bool, appjamOverride: Bool?) {
+        var missionList = factory.makeMissionListVC(
+            sceneType: sceneType,
+            isRouteFromTabBar: isRouteFromTabBar,
+            isAppjamOverride: appjamOverride,
+            coordinator: self
+        )
 
         if isRouteFromTabBar {
             self.rootController = self.navigationController
@@ -86,7 +92,9 @@ public final class StampCoordinator: BaseCoordinator {
         missionList.vm.onCellTap = { [weak self] model, username in
             guard let self else { return }
             
-            self.showMissionDetail(model, username, isAppjam: false)
+            // 목록이 앱잼 모드인지에 따라 상세도 앱잼/일반 API를 구분해서 사용한다.
+            let isAppjam = appjamOverride ?? UserDefaultKeyList.User.getAppjamMode()
+            self.showMissionDetail(model, username, isAppjam: isAppjam)
         }
 
         missionList.vm.onReportButtonTap = { [weak self] in
@@ -251,6 +259,7 @@ extension StampCoordinator {
         var teamMissionList = factory.makeMissionListVC(
             sceneType: .appJamTeam(teamName: teamName, teamNumber: teamNumber),
             isRouteFromTabBar: false,
+            isAppjamOverride: nil,
             coordinator: self
         )
         
@@ -276,6 +285,7 @@ extension StampCoordinator {
         var otherMissionList = factory.makeMissionListVC(
             sceneType: .ranking(userName: username, sentence: sentence),
             isRouteFromTabBar: false,
+            isAppjamOverride: nil,
             coordinator: self
         )
 
