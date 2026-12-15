@@ -9,7 +9,6 @@
 import UIKit
 
 import Core
-import DSKit
 import MDS
 
 final class AppJamMissionCardCVC: UICollectionViewCell {

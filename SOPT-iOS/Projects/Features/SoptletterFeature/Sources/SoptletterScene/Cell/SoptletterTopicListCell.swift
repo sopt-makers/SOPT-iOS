@@ -9,9 +9,8 @@
 import UIKit
 
 import Core
-import DSKit
-import MDS
 import Then
+import MDS
 
 final class SoptletterTopicListCell: UITableViewCell, UITableViewRegisterable {
 

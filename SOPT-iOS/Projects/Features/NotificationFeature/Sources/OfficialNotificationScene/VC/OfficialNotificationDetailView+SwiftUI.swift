@@ -10,7 +10,6 @@ import SwiftUI
 import UIKit
 
 import MDS
-import DSKit
 
 struct OfficialNotificationDetailView: View {
     @StateObject var viewModel: OfficialNotificationDetailViewModel

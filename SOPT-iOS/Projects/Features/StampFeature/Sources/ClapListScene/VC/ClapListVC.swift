@@ -10,7 +10,6 @@ import UIKit
 
 import Core
 import Domain
-import DSKit
 import MDS
 
 import Combine

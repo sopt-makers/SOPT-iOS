@@ -10,7 +10,6 @@ import UIKit
 
 import Then
 import Core
-import DSKit
 import MDS
 
 final class SelectTopicDropDownCell: UITableViewCell, UITableViewRegisterable {

@@ -7,11 +7,10 @@
 //
 
 import Core
-import DSKit
+import Then
 import MDS
 
 import UIKit
-import Then
 
 internal final class WebViewNavigationBar: UIView {
     private enum Metric {

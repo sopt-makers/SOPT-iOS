@@ -11,7 +11,6 @@ import SwiftUI
 
 import Core
 import Domain
-import DSKit
 
 import BaseFeatureDependency
 import NotificationFeatureInterface
