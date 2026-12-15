@@ -602,7 +602,14 @@ extension MissionListVC: UICollectionViewDelegate {
                 } else {
                     viewModel.onCellTap?(model, username)
                 }
-            case .inactive, .visitor:
+            case .inactive:
+                // 비활동기수여도 앱잼 팀에 속해 있으면 앱잼 미션은 수행할 수 있다.
+                if case .default = self.sceneType, isAppJam, appjamInfo?.myTeamNumber != nil {
+                    viewModel.onCellTap?(model, username)
+                } else {
+                    showInactiveUserAlert()
+                }
+            case .visitor:
                 showInactiveUserAlert()
             }
 
