@@ -18,6 +18,7 @@ let packageSettings = PackageSettings(
         "GULNetwork": .framework,
         "GULUserDefaults": .framework,
         "GULReachability": .framework,
+        "MDS": .framework,
     ],
     baseSettings: .settings(
         configurations: [
