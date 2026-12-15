@@ -78,10 +78,7 @@ public class MissionListVC: UIViewController {
             (I18N.MissionList.completeMission, MissionListFetchType.complete),
             (I18N.MissionList.uncompleteMission, MissionListFetchType.incomplete)
         ]
-        if isAppJam {
-            menus.append((I18N.MissionList.appjamMission, MissionListFetchType.appjam))
-        }
-        
+
         menus.forEach { [weak self] menuTitle, fetchType in
             menuItems.append(UIAction(title: menuTitle,
                                       handler: { [weak self] _ in
