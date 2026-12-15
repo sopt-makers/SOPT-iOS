@@ -11,7 +11,7 @@ public func calculatePastTime(date: String, dateFormat: String = "yyyy-MM-dd HH:
 
   let minute = 60
   let hour = minute * 60
-  let day = hour * 60
+  let day = hour * 24
   let week = day * 7
 
   var message: String = ""
@@ -28,11 +28,12 @@ public func calculatePastTime(date: String, dateFormat: String = "yyyy-MM-dd HH:
 
   let articleDate = format.string(from: tempDate)
   
-  if useTime < minute {
+  // 10분 미만 → 방금 전 / 10~59분 → N분 전 / 1~24시간 → N시간 전 / 24시간 초과 → N일 전
+  if useTime < minute * 10 {
     message = "방금 전"
   } else if useTime < hour {
     message = String(useTime/minute) + "분 전"
-  } else if useTime < day {
+  } else if useTime <= day {
     message = String(useTime/hour) + "시간 전"
   } else if useTime < week {
     message = String(useTime/day) + "일 전"

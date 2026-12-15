@@ -25,7 +25,6 @@ public protocol UserService {
     func fetchActiveGenerationStatus() -> AnyPublisher<UsersActiveGenerationStatusEntity, Error>
     func getNotificationSettingsInDetail() -> AnyPublisher<DetailNotificationOptInEntity, Error>
     func optInPushNotificationInDetail(notificationSettings: DetailNotificationOptInEntity) -> AnyPublisher<DetailNotificationOptInEntity, Error>
-    func hotBoard() -> AnyPublisher<HotBoardEntity, Error>
     
     func fetchSoptlogInfo() async throws -> SoptlogResponseEntity
     func getUserMainInfoAsync() async throws -> MainEntity
@@ -77,10 +76,6 @@ extension DefaultUserService: UserService {
         requestObjectInCombine(.optInPushNotificationInDetail(notificationSettings: notificationSettings))
     }
 
-    public func hotBoard() -> AnyPublisher<HotBoardEntity, Error> {
-        requestObjectWithNetworkErrorInCombine(.hotboard)
-    }
-    
     public func fetchSoptlogInfo() async throws -> SoptlogResponseEntity {
         try await requestObjectAsync(.fetchSoptlogInfo)
     }

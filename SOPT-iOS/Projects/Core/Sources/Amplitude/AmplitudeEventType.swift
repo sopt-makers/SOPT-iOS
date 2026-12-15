@@ -73,9 +73,7 @@ public enum AmplitudeEventType: String {
     case clickUpdateClap = "click_update_clap"
     case clickGetImageZoom = "click_get_image_zoom"
     case clickFeedMission = "click_feed_mission"
-    case viewAllranking = "view_allranking"
     case viewPartRanking = "view_partranking"
-    case clickAllrankingMyranking = "click_allranking_myranking"
     case clickPartrankingMyranking = "click_partranking_myranking"
     case clickClapperlist = "click_clapperlist"
 

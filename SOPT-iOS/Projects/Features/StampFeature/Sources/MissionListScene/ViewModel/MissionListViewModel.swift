@@ -43,8 +43,8 @@ public class MissionListViewModel: MissionListViewModelType {
         let missionTypeSelected: CurrentValueSubject<MissionListFetchType, Never>
         let swipeHandler: Driver<Void>
         let naviBackButtonTapped: Driver<Void>
-        let partRankingButtonTapped: CurrentValueSubject<StampFeatureInterface.RankingViewType, Never>
-        let currentGenerationRankingButtonTapped: CurrentValueSubject<StampFeatureInterface.RankingViewType, Never>
+        let partRankingButtonTapped: PassthroughSubject<StampFeatureInterface.RankingViewType, Never>
+        let currentGenerationRankingButtonTapped: PassthroughSubject<StampFeatureInterface.RankingViewType, Never>
         let editButtonTapped: Driver<Void>
         let reportButtonTapped: Driver<Void>
         let appjamRankingButtonTapped: Driver<Void>
@@ -121,14 +121,12 @@ extension MissionListViewModel {
             }.store(in: cancelBag)
         
         input.partRankingButtonTapped
-            .dropFirst()
             .withUnretained(self)
             .sink { owner, rankingViewType in
                 owner.onPartRankingButtonTap?(rankingViewType)
             }.store(in: cancelBag)
         
         input.currentGenerationRankingButtonTapped
-            .dropFirst()
             .withUnretained(self)
             .sink { owner, rankingViewType in
                 owner.onCurrentGenerationRankingButtonTap?(rankingViewType)

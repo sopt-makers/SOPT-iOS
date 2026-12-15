@@ -546,6 +546,7 @@ extension ListDetailVC {
     
     @objc
     private func photoZoom() {
+        guard self.missionImageView.image != nil else { return }
         self.zoomDimmedView.backgroundColor = SemanticColor.Bg.Dim.default
         
         self.view.addSubviews(zoomDimmedView, zoomCloseButton, zoomImageView)

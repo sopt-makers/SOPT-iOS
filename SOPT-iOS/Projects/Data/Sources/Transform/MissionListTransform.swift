@@ -14,16 +14,18 @@ import Networks
 public extension MissionListEntity {
     func toDomain() -> [MissionListModel] {
         self.map {
+            /// 서버에서 내려오는 값 뒤에 개행문자가 있는 경우를 방지하여 개행문자를 제거한다.
+            let title = $0.title.trimmingCharacters(in: .whitespacesAndNewlines)
             if let isComplete = $0.isCompleted {
                 return .init(id: $0.id,
-                             title: $0.title,
+                             title: title,
                              level: $0.level,
                              isCompleted: isComplete,
                              ownerName: $0.ownerName,
                              profileImage: $0.profileImage?.first)
             } else {
                 return .init(id: $0.id,
-                             title: $0.title,
+                             title: title,
                              level: $0.level,
                              isCompleted: $0.fetchTypeHandler ?? false,
                              ownerName: $0.ownerName,

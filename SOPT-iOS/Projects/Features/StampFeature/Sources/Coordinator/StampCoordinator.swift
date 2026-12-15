@@ -85,8 +85,9 @@ public final class StampCoordinator: BaseCoordinator {
 
         missionList.vm.onCellTap = { [weak self] model, username in
             guard let self else { return }
-            
-            self.showMissionDetail(model, username, isAppjam: false)
+
+            // 앱잼 모드면 상세도 앱잼 API를 사용한다.
+            self.showMissionDetail(model, username, isAppjam: UserDefaultKeyList.User.getAppjamMode())
         }
 
         missionList.vm.onReportButtonTap = { [weak self] in
@@ -172,7 +173,7 @@ extension StampCoordinator {
 extension StampCoordinator {
     public func runRankingFlow(rankingViewType: RankingViewType) {
         switch rankingViewType {
-        case .all, .currentGeneration, .individualRankingInPart:
+        case .currentGeneration, .individualRankingInPart:
             showRanking(rankingViewType: rankingViewType)
         case .partRanking:
             showPartRanking(rankingViewType)

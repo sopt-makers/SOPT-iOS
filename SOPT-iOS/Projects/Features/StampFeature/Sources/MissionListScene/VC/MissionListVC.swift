@@ -37,8 +37,8 @@ public class MissionListVC: UIViewController {
     private var viewWillAppear = PassthroughSubject<Void, Never>()
     private let swipeHandler = PassthroughSubject<Void, Never>()
     private let naviBackButtonTapped = PassthroughSubject<Void, Never>()
-    private let partRankingButtonTapped = CurrentValueSubject<RankingViewType, Never>(.all)
-    private let currentGenerationRankingButtonTapped = CurrentValueSubject<RankingViewType, Never>(.all)
+    private let partRankingButtonTapped = PassthroughSubject<RankingViewType, Never>()
+    private let currentGenerationRankingButtonTapped = PassthroughSubject<RankingViewType, Never>()
     private let editButtonTapped = PassthroughSubject<Void, Never>()
     private let cellTapped = PassthroughSubject<(MissionListModel, String?), Never>()
     private let reportButtonTapped = PassthroughSubject<Void, Never>()
@@ -78,10 +78,7 @@ public class MissionListVC: UIViewController {
             (I18N.MissionList.completeMission, MissionListFetchType.complete),
             (I18N.MissionList.uncompleteMission, MissionListFetchType.incomplete)
         ]
-        if isAppJam {
-            menus.append((I18N.MissionList.appjamMission, MissionListFetchType.appjam))
-        }
-        
+
         menus.forEach { [weak self] menuTitle, fetchType in
             menuItems.append(UIAction(title: menuTitle,
                                       handler: { [weak self] _ in
@@ -602,7 +599,14 @@ extension MissionListVC: UICollectionViewDelegate {
                 } else {
                     viewModel.onCellTap?(model, username)
                 }
-            case .inactive, .visitor:
+            case .inactive:
+                // 비활동기수여도 앱잼 팀에 속해 있으면 앱잼 미션은 수행할 수 있다.
+                if case .default = self.sceneType, isAppJam, appjamInfo?.myTeamNumber != nil {
+                    viewModel.onCellTap?(model, username)
+                } else {
+                    showInactiveUserAlert()
+                }
+            case .visitor:
                 showInactiveUserAlert()
             }
 
