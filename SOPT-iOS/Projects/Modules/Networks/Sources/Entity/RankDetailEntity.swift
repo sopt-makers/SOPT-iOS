@@ -20,4 +20,25 @@ public struct UserMission: Codable {
     public let level: Int
     public let display: Bool
     public let profileImage: [String]?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, title, level, display, profileImage
+    }
+}
+
+extension UserMission {
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(Int.self, forKey: .id)
+        title = try values.decode(String.self, forKey: .title)
+        level = try values.decode(Int.self, forKey: .level)
+        display = try values.decode(Bool.self, forKey: .display)
+
+        // 기존 서버: 문자열, 통합 서버: 배열
+        if let url = try? values.decode(String.self, forKey: .profileImage) {
+            profileImage = [url]
+        } else {
+            profileImage = try values.decodeIfPresent([String].self, forKey: .profileImage)
+        }
+    }
 }
