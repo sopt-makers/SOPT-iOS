@@ -85,6 +85,10 @@ public final class NotificationCoordinator: BaseCoordinator {
     public func showOfficialNotificationDetail(notificationId: String) {
         var officialNotificationDetail = factory.makeOfficialNotificationDetailVC(notificationId: notificationId)
         
+        officialNotificationDetail.vm.onCheckedMemberListTap = { [weak self] in
+            self?.showCheckedMemberList()
+        }
+        
         officialNotificationDetail.vm.onZoomInButtonTap = { [weak self] imageUrl in
             guard let self else { return }
             let view = self.factory.makeImageZoomInVC(imageUrl: imageUrl)
@@ -92,5 +96,10 @@ public final class NotificationCoordinator: BaseCoordinator {
         }
         
         navigationController?.pushViewController(officialNotificationDetail.vc, animated: true)
+    }
+    
+    private func showCheckedMemberList() {
+        let checkedMemberList = factory.makeCheckedMemberListVC()
+        navigationController?.pushViewController(checkedMemberList, animated: true)
     }
 }

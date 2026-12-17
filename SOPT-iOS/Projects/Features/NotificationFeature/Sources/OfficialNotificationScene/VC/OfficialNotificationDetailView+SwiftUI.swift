@@ -27,14 +27,14 @@ struct OfficialNotificationDetailView: View {
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(SemanticColor.Bg.Neutral.ghost), in: RoundedRectangle(cornerRadius: 10))
+                .background((MDSSemanticColor.Bg.Neutral.ghost), in: RoundedRectangle(cornerRadius: 10))
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
             }
             
-            FooterView()
+            FooterView(onMemberListTap: { viewModel.onCheckedMemberListTap?() })
         }
-        .background(Color(SemanticColor.Bg.Layer.basement))
+        .background(MDSSemanticColor.Bg.Layer.basement)
     }
 }
 
@@ -130,6 +130,8 @@ struct ImagesListView: View {
 }
 
 struct FooterView: View {
+    let onMemberListTap: () -> Void
+
     var body: some View {
         VStack(spacing: 0) {
             HStack {
@@ -173,7 +175,7 @@ struct FooterView: View {
     }
     
     private var checkMemberButton: some View {
-        Button(action: {}) {
+        Button(action: onMemberListTap) {
             HStack(spacing: 2) {
                 Text("확인한 멤버 보기")
                     .typography(Typography.label3)
@@ -187,8 +189,4 @@ struct FooterView: View {
             }
         }
     }
-}
-
-#Preview {
-    OfficialNotificationDetailView(viewModel: OfficialNotificationDetailViewModel())
 }
