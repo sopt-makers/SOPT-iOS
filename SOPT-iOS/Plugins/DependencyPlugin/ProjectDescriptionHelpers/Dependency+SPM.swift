@@ -28,4 +28,7 @@ public extension TargetDependency.SPM {
     static let GoogleSignIn = TargetDependency.external(name: "GoogleSignIn")
     static let MDS = TargetDependency.external(name: "MDS")
     static let NectoSDK = TargetDependency.external(name: "NectoSDK")
+    static let NectoProcessMetricPlugin = TargetDependency.external(name: "NectoProcessMetricPlugin")
+    static let NectoURLSessionCapturePlugin = TargetDependency.external(name: "NectoURLSessionCapturePlugin")
+    static let NectoUIControlPlugin = TargetDependency.external(name: "NectoUIControlPlugin")
 }
