@@ -232,10 +232,17 @@ private extension BaseService {
         throw makeAPIError(response)
     }
     
-    /// 공통 응답 형식에서 data만 꺼낸다
+    /// 통합 서버는 data를 꺼내고, 기존 서버는 그대로 읽는다
     func decodeAppResponse<T: Decodable>(_ response: Response) throws -> T {
         try validateAppResponse(response)
-        return try JSONDecoder().decode(BaseEntity<T>.self, from: response.data).data
+
+        let decoder = JSONDecoder()
+        let probe = try? decoder.decode(CommonFormatProbe.self, from: response.data)
+
+        guard probe?.success != nil else {
+            return try decoder.decode(T.self, from: response.data)
+        }
+        return try decoder.decode(BaseEntity<T>.self, from: response.data).data
     }
     
     func mapRequestError(_ error: MoyaError) -> Error {
@@ -252,4 +259,9 @@ private extension BaseService {
         
         return error
     }
+}
+
+/// 응답에 success 키가 있는지 확인
+private struct CommonFormatProbe: Decodable {
+    let success: Bool?
 }

@@ -11,10 +11,10 @@ import Networks
 import Core
 import BaseFeatureDependency
 #if DEBUG
-import NectoDefaultPlugins
-import NectoProcessMetrics
+import NectoProcessMetricPlugin
 import NectoSDK
-import NectoURLSessionCapture
+import NectoUIControlPlugin
+import NectoURLSessionCapturePlugin
 #endif
 
 @main
@@ -25,7 +25,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application( _ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
         #if DEBUG
-        NectoSessionInjector.install()
         ScreenTracker.shared.install()
         NectoSDK.register(URLSessionNetworkPlugin())
         NectoSDK.register(ProcessPerformancePlugin())
