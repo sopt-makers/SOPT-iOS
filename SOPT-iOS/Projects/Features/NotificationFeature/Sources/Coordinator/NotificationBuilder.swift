@@ -46,7 +46,7 @@ extension NotificationBuilder: NotificationFeatureBuildable {
     
     public func makeEmptyNotificationVC() -> EmptyNotificationPresentable {
         let viewModel = EmptyNotificationViewModel()
-        let emptyNotificationVC = EmptyNotificationVC(rootView: EmptyNotificationView(viewModel: viewModel))
+        let emptyNotificationVC = EmptyNotificationVC(rootView: EmptyNotificationView(viewModel: viewModel), viewModel: viewModel)
         
         return (emptyNotificationVC, viewModel)
     }
