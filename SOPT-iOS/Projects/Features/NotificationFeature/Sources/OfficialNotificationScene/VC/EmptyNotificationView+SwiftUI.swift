@@ -11,9 +11,11 @@ import SwiftUI
 import MDS
 
 struct EmptyNotificationView: View {
+    @StateObject var viewModel: EmptyNotificationViewModel
+    
     var body: some View {
         VStack(alignment: .center) {
-            alertView
+            emptyStateView
                 .padding(.top, 202)
             
             Spacer()
@@ -22,13 +24,15 @@ struct EmptyNotificationView: View {
                 title: "목록으로 돌아가기",
                 variant: .primary,
                 size: .large
-            ) { }
+            ) {
+                viewModel.backToListButtonTapped()
+            }
                 .padding(.horizontal, 20)
         }
         .background(Color(SemanticColor.Bg.Layer.basement))
     }
     
-    private var alertView: some View {
+    private var emptyStateView: some View {
         VStack(spacing: 26) {
             Image(uiImage: MDSIcon.alertCircleOutlined.image)
                 .renderingMode(.template)
@@ -47,8 +51,4 @@ struct EmptyNotificationView: View {
             }
         }
     }
-}
-
-#Preview {
-    EmptyNotificationView()
 }
