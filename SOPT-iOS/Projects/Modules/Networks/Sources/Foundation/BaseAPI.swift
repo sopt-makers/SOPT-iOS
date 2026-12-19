@@ -20,6 +20,7 @@ public enum APIType {
     case firebase
     case config
     case notification
+    case officialNotice
     case poke
     case s3
     case coreAuth
@@ -64,8 +65,8 @@ extension BaseAPI {
             base += "/firebase"
         case .config:
             base += "/config"
-        case .notification:
-            base += "/notification"
+        case .notification, .officialNotice:
+            base += ""
         case .poke:
             base += "/poke"
         case .s3:
