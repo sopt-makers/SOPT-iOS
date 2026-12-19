@@ -24,8 +24,8 @@ enum NotificationCheckType: CaseIterable {
     
     var iconImage: Image {
         switch self {
-        case .unread: return Image(uiImage: MDSIcon.userXFilled.image)
-        case .read: return Image(uiImage: MDSIcon.userCheckFilled.image)
+        case .unread: return Image(uiImage: MDSIcon.userCheckFilled.image)
+        case .read: return Image(uiImage: MDSIcon.userXFilled.image)
         }
     }
     
