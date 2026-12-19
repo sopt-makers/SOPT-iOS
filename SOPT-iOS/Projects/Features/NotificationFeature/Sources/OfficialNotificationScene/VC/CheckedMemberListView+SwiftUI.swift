@@ -20,11 +20,17 @@ struct CheckedMemberListView: View {
             checkedFilters
                 .padding(.horizontal, 20)
             
+            if !viewModel.isEmpty {
+                    MembersList(members: viewModel.displayedMembers)
+                        .padding(.top, 16)
+            } else {
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .overlay {
             if viewModel.isEmpty {
                 emptyMemberList
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                MembersList(members: viewModel.displayedMembers)
             }
         }
         .background(MDSSemanticColor.Bg.Layer.basement)
@@ -72,7 +78,7 @@ struct MembersList: View {
             LazyVStack(spacing: 0) {
                 ForEach(members) { member in
                     MemberRow(member: member)
-                        .padding(.vertical, 10)
+                        .frame(height: 70)
                         .padding(.horizontal, 20)
                     
                     divider
@@ -83,7 +89,7 @@ struct MembersList: View {
     
     private var divider: some View {
         Rectangle()
-            .fill(MDSSemanticColor.Stroke.Neutral.default)
+            .fill(MDSSemanticColor.Stroke.Neutral.subtle)
             .frame(height: 1)
     }
 }
@@ -100,10 +106,10 @@ struct MemberRow: View {
             
             HStack(spacing: 10) {
                 Text(member.name)
-                    .typography(Typography.title4)
+                    .typography(Typography.title5)
                     .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
                 Text(member.part)
-                    .typography(Typography.label3)
+                    .typography(Typography.label4)
                     .foregroundColor(MDSSemanticColor.Fg.Neutral.subtle)
             }
             
