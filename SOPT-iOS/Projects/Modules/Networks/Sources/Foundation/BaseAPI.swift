@@ -51,7 +51,7 @@ extension BaseAPI {
         let coreAuthBaseURL = Config.Network.coreAuthBaseURL
         
         switch Self.apiType {
-        case .attendance:
+        case .attendance, .officialNotice:
             base = operationBaseURL
         case .mission:
             base += "/mission"
@@ -65,7 +65,7 @@ extension BaseAPI {
             base += "/firebase"
         case .config:
             base += "/config"
-        case .notification, .officialNotice:
+        case .notification:
             base += ""
         case .poke:
             base += "/poke"
