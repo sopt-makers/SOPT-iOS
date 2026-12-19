@@ -90,6 +90,14 @@ extension AppDelegate {
             }
         )
         container.register(
+            interface: OfficialNoticeRepositoryInterface.self,
+            implement: {
+                OfficialNoticeRepository(
+                    service: DefaultNotificationService.standard
+                )
+            }
+        )
+        container.register(
             interface: SettingRepositoryInterface.self,
             implement: {
                 SettingRepository(
