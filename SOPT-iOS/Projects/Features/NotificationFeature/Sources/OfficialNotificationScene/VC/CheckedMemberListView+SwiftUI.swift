@@ -20,23 +20,20 @@ struct CheckedMemberListView: View {
             checkedFilters
                 .padding(.horizontal, 20)
             
-            if !viewModel.isEmpty {
-                    MembersList(members: viewModel.displayedMembers)
-                        .padding(.top, 16)
-            } else {
-                Spacer()
-            }
+            MembersList(members: viewModel.displayedMembers)
+                .padding(.top, 16)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .overlay {
             if viewModel.isEmpty {
                 emptyMemberList
+                    .allowsHitTesting(false)
             }
         }
         .background(MDSSemanticColor.Bg.Layer.basement)
         .task {
             await viewModel.fetchCheckedMembers()
         }
+        .refreshable { await viewModel.fetchCheckedMembers() }
     }
     
     private var checkedFilters: some View {

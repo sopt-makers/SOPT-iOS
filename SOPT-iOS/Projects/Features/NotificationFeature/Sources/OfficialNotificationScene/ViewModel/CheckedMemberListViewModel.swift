@@ -64,6 +64,8 @@ final class CheckedMemberListViewModel: ObservableObject {
     func fetchCheckedMembers() async {
         do {
             checkedMembers = try await useCase.getCheckedMembers(notificationId: notificationId)
+        } catch is CancellationError {
+            return
         } catch {
             ToastUtils.showMDSToast(type: .error, text: I18N.Default.networkError)
         }
