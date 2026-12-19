@@ -444,6 +444,8 @@ public struct I18N {
         public static let readAll = "모두 읽음"
         public static let emptyNotification = "아직 도착한 알림이 없어요."
         public static let shortcut = "바로가기"
+        public static let emptyUnreadMembers = "모든 회원이 공지를 읽었어요!"
+        public static let emptyReadMembers = "아직 공지를 읽은 회원이 없어요."
     }
     
     public struct DeepLink {
