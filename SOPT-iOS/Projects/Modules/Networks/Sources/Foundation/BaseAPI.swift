@@ -20,6 +20,7 @@ public enum APIType {
     case firebase
     case config
     case notification
+    case officialNotice
     case poke
     case s3
     case coreAuth
@@ -50,7 +51,7 @@ extension BaseAPI {
         let coreAuthBaseURL = Config.Network.coreAuthBaseURL
         
         switch Self.apiType {
-        case .attendance:
+        case .attendance, .officialNotice:
             base = operationBaseURL
         case .mission:
             base += "/mission"
@@ -65,7 +66,7 @@ extension BaseAPI {
         case .config:
             base += "/config"
         case .notification:
-            base += "/notification"
+            base += ""
         case .poke:
             base += "/poke"
         case .s3:

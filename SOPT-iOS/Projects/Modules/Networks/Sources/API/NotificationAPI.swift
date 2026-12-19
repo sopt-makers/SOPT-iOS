@@ -14,6 +14,7 @@ public enum NotificationAPI {
     case getNotificationList(page: Int)
     case readNotification(notificationId: String?)
     case getNotificationDetail(notificationId: String)
+    case getCheckedMemberList(notificationId: String)
 }
 
 extension NotificationAPI: BaseAPI {
@@ -22,18 +23,20 @@ extension NotificationAPI: BaseAPI {
     public var path: String {
         switch self {
         case .getNotificationList:
-            return "/all"
+            return "/notification/all"
         case .readNotification(let notificationId):
             guard let notificationId = notificationId else {
                 #if DEV || PROD
-                return ""          // 기존 서버
+                return "/notification"          // 기존 서버
                 #else
-                return "/read"     // 통합 서버
+                return "/notification/read"     // 통합 서버
                 #endif
             }
-            return "/read/\(notificationId)"
+            return "/notification/read/\(notificationId)"
         case .getNotificationDetail(let notificationId):
-            return "/detail/\(notificationId)"
+            return "/notification/detail/\(notificationId)"
+        case .getCheckedMemberList(let notificationId):
+            return "/official-notices/\(notificationId)/members"
         }
     }
     

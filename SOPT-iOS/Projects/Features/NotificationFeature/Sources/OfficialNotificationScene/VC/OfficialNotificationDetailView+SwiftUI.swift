@@ -14,7 +14,6 @@ import MDS
 struct OfficialNotificationDetailView: View {
     @StateObject var viewModel: OfficialNotificationDetailViewModel
 
-    // TODO: mds font 적용
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
@@ -28,14 +27,14 @@ struct OfficialNotificationDetailView: View {
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(SemanticColor.Bg.Neutral.ghost), in: RoundedRectangle(cornerRadius: 10))
+                .background(MDSSemanticColor.Bg.Neutral.ghost, in: RoundedRectangle(cornerRadius: 10))
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
             }
-            
-            FooterView()
+    
+            FooterView(onMemberListTap: { viewModel.onCheckedMemberListTap?() })
         }
-        .background(Color(SemanticColor.Bg.Layer.basement))
+        .background(MDSSemanticColor.Bg.Layer.basement)
     }
 }
 
@@ -51,12 +50,12 @@ extension OfficialNotificationDetailView {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(viewModel.notificationTitle)
-                    .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.bold))
-                    .font(.system(size: 18))
+                    .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
+                    .typography(Typography.title4)
 
                 Text(viewModel.createdDate)
-                    .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
-                    .font(.system(size: 12))
+                    .foregroundColor(MDSSemanticColor.Fg.Neutral.subtle)
+                    .typography(Typography.label4)
             }
             divider
         }
@@ -64,14 +63,14 @@ extension OfficialNotificationDetailView {
 
     private var divider: some View {
         Rectangle()
-            .fill(Color(uiColor: SemanticColor.Stroke.Neutral.default))
+            .fill(MDSSemanticColor.Stroke.Neutral.default)
             .frame(height: 1)
     }
 
     private var content: some View {
         Text(viewModel.notificationText)
-            .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.bold))
-            .font(.system(size: 16))
+            .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
+            .typography(Typography.body1)
     }
     
     private var openLinkButton: some View {
@@ -81,13 +80,13 @@ extension OfficialNotificationDetailView {
                     .resizable()
                     .frame(width: 16, height: 16)
                 Text("https://www.sopt.org")
-                    .tint(Color(uiColor: SemanticColor.Fg.Neutral.bold))
-                    .font(.system(size: 14))
+                    .typography(Typography.label3)
+                    .tint(MDSSemanticColor.Fg.Neutral.bold)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
         }
-        .background(Color(uiColor: SemanticColor.Bg.Neutral.subtle), in: RoundedRectangle(cornerRadius: 8))
+        .background(MDSSemanticColor.Bg.Neutral.subtle, in: RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -105,7 +104,7 @@ struct ImagesListView: View {
 
     private func notificationImage(url: String) -> some View {
         Rectangle()
-            .fill(Color(SemanticColor.Bg.Neutral.subtle))
+            .fill(MDSSemanticColor.Bg.Neutral.subtle)
             .aspectRatio(3 / 2, contentMode: .fill)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .bottomTrailing) {
@@ -118,12 +117,12 @@ struct ImagesListView: View {
     private var zoomIcon: some View {
         ZStack {
             Circle()
-                .fill(Color(uiColor: SemanticColor.Bg.Layer.basement).opacity(0.3))
+                .fill(MDSSemanticColor.Bg.Layer.basement.opacity(0.3))
 
             Image(uiImage: MDSIcon.zoomInOutlined.image)
                 .renderingMode(.template)
                 .resizable()
-                .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.bold))
+                .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
                 .frame(width: 20, height: 20)
         }
         .frame(width: 32, height: 32)
@@ -131,6 +130,8 @@ struct ImagesListView: View {
 }
 
 struct FooterView: View {
+    let onMemberListTap: () -> Void
+
     var body: some View {
         VStack(spacing: 0) {
             HStack {
@@ -149,8 +150,8 @@ struct FooterView: View {
                 .padding(.horizontal, 20)
             
             Text("버튼을 누르면 확인한 멤버로 표시됩니다.")
-                .font(.system(size: 14))
-                .foregroundStyle(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
+                .typography(Typography.body2)
+                .foregroundStyle(MDSSemanticColor.Fg.Neutral.subtle)
                 .frame(height: 22)
                 .padding(.top, 8)
                
@@ -159,32 +160,32 @@ struct FooterView: View {
         .frame(height: 136)
         .overlay(alignment: .top) {
             Rectangle()
-                .fill(Color(uiColor: SemanticColor.Stroke.Neutral.subtle))
+                .fill(MDSSemanticColor.Stroke.Neutral.subtle)
                 .frame(height: 1)
         }
     }
     
     private var checkedMemberCountText: some View {
         let count = Text("4명")
-            .foregroundColor(Color(uiColor: SemanticColor.Fg.Information.default))
+            .foregroundColor(MDSSemanticColor.Fg.Information.default)
 
         return Text("\(count)이 확인했어요")
-            .foregroundColor(Color(uiColor: SemanticColor.Fg.Neutral.bold))
-            .font(.system(size: 14))
+            .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
+            .typography(Typography.label3)
     }
     
     private var checkMemberButton: some View {
-        Button(action: {}) {
+        Button(action: onMemberListTap) {
             HStack(spacing: 2) {
                 Text("확인한 멤버 보기")
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
+                    .typography(Typography.label3)
+                    .foregroundStyle(MDSSemanticColor.Fg.Neutral.subtle)
                 
                 Image(uiImage: MDSIcon.chevronRightOutlined.image)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 16, height: 16)
-                    .foregroundStyle(Color(uiColor: SemanticColor.Fg.Neutral.subtle))
+                    .foregroundStyle(MDSSemanticColor.Fg.Neutral.subtle)
             }
         }
     }
