@@ -17,7 +17,7 @@ public protocol NotificationService {
     func getNotificationList(page: Int) -> AnyPublisher<[NotificationListEntity], Error>
     func readNotification(notificationId: String?) -> AnyPublisher<Int, Error>
     func getNotificationDetail(notificationId: String) -> AnyPublisher<NotificationDetailEntity, Error>
-    func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemeberResponseEntity
+    func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemberResponseEntity
 }
 
 extension DefaultNotificationService: NotificationService {
@@ -34,7 +34,7 @@ extension DefaultNotificationService: NotificationService {
         requestObjectInCombine(.getNotificationDetail(notificationId: notificationId))
     }
     
-    public func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemeberResponseEntity {
+    public func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemberResponseEntity {
         try await requestObjectAsync(.getCheckedMemberList(notificationId: notificationId))
     }
 }

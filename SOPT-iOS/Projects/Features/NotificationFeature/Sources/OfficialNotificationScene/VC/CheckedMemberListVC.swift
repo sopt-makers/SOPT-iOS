@@ -10,10 +10,8 @@ import UIKit
 import SwiftUI
 
 import Core
-import Domain
 
 import BaseFeatureDependency
-import NotificationFeatureInterface
 
 import DSKit
 import MDS
@@ -55,4 +53,3 @@ final class CheckedMemberListVC: UIViewController {
         }
     }
 }
-

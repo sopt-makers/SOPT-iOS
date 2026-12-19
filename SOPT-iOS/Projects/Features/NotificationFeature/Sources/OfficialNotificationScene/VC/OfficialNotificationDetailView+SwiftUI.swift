@@ -27,11 +27,11 @@ struct OfficialNotificationDetailView: View {
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background((MDSSemanticColor.Bg.Neutral.ghost), in: RoundedRectangle(cornerRadius: 10))
+                .background(MDSSemanticColor.Bg.Neutral.ghost, in: RoundedRectangle(cornerRadius: 10))
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
             }
-            
+    
             FooterView(onMemberListTap: { viewModel.onCheckedMemberListTap?() })
         }
         .background(MDSSemanticColor.Bg.Layer.basement)
@@ -86,7 +86,7 @@ extension OfficialNotificationDetailView {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
         }
-        .background((MDSSemanticColor.Bg.Neutral.subtle), in: RoundedRectangle(cornerRadius: 8))
+        .background(MDSSemanticColor.Bg.Neutral.subtle, in: RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -117,7 +117,7 @@ struct ImagesListView: View {
     private var zoomIcon: some View {
         ZStack {
             Circle()
-                .fill(MDSSemanticColor.Bg.Layer.basement).opacity(0.3)
+                .fill(MDSSemanticColor.Bg.Layer.basement.opacity(0.3))
 
             Image(uiImage: MDSIcon.zoomInOutlined.image)
                 .renderingMode(.template)

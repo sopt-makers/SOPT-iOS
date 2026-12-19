@@ -11,7 +11,7 @@ import Foundation
 import Domain
 import Networks
 
-extension OfficialNoticeCheckMemeberResponseEntity {
+extension OfficialNoticeCheckMemberResponseEntity {
     public func toDomain() -> NoticeCheckMembersModel {
         return NoticeCheckMembersModel(
             readCount: readCount,
@@ -22,7 +22,7 @@ extension OfficialNoticeCheckMemeberResponseEntity {
     }
 }
 
-extension ReadMemberResponseEntity {
+extension NoticeCheckMemberResponseEntity {
     public func toDomain() -> NoticeCheckMemberModel {
         return NoticeCheckMemberModel(
             userId: userId,
