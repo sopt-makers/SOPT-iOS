@@ -23,7 +23,8 @@ final class CheckedMemberListViewModel: ObservableObject {
     
     private let useCase: OfficialNoticeUseCase
     private let notificationId: String
-    
+    private var latestRequestID = 0
+
     private var readCount: Int { checkedMembers?.readCount ?? 0 }
     private var unreadCount: Int { checkedMembers?.unreadCount ?? 0 }
     
@@ -62,11 +63,17 @@ final class CheckedMemberListViewModel: ObservableObject {
     
     @MainActor
     func fetchCheckedMembers() async {
+        latestRequestID += 1
+        let requestID = latestRequestID
+
         do {
-            checkedMembers = try await useCase.getCheckedMembers(notificationId: notificationId)
+            let result = try await useCase.getCheckedMembers(notificationId: notificationId)
+            guard requestID == latestRequestID else { return }
+            checkedMembers = result
         } catch is CancellationError {
             return
         } catch {
+            guard requestID == latestRequestID else { return }
             ToastUtils.showMDSToast(type: .error, text: I18N.Default.networkError)
         }
     }
