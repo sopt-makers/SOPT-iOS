@@ -51,6 +51,13 @@ extension NotificationBuilder: NotificationFeatureBuildable {
         return CheckedMemberListVC(rootView: CheckedMemberListView(viewModel: viewModel))
     }
     
+    public func makeEmptyNotificationVC() -> EmptyNotificationPresentable {
+        let viewModel = EmptyNotificationViewModel()
+        let emptyNotificationVC = EmptyNotificationVC(rootView: EmptyNotificationView(viewModel: viewModel), viewModel: viewModel)
+        
+        return (emptyNotificationVC, viewModel)
+    }
+    
     public func makeImageZoomInVC(imageUrl: String) -> UIViewController {
         let imageZoomInVC = ImageZoomInVC(imageUrl: imageUrl)
         imageZoomInVC.modalPresentationStyle = .overFullScreen

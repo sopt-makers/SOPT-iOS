@@ -24,6 +24,7 @@ public final class NotificationCoordinator: BaseCoordinator {
     public weak var delegate: NotificationCoordinatorDelegate?
 
     private weak var navigationController: UINavigationController?
+    private weak var notificationListVC: UIViewController?
     private let factory: NotificationFeatureBuildable
     
     // MARK: - Init
@@ -66,6 +67,7 @@ public final class NotificationCoordinator: BaseCoordinator {
             
         }
         
+        notificationListVC = notificationList.vc
         navigationController?.pushViewController(notificationList.vc, animated: animated)
     }
 
@@ -101,5 +103,20 @@ public final class NotificationCoordinator: BaseCoordinator {
     private func showCheckedMemberList(notificationId: String) {
         let checkedMemberList = factory.makeCheckedMemberListVC(notificationId: notificationId)
         navigationController?.pushViewController(checkedMemberList, animated: true)
+    }
+    
+    public func showEmptyNotification() {
+        var emptyNotification = factory.makeEmptyNotificationVC()
+        
+        emptyNotification.vm.onBackToListTap = { [weak self] in
+            guard let self else { return }
+            if let listVC = self.notificationListVC {
+                self.navigationController?.popToViewController(listVC, animated: true)
+            } else {
+                self.navigationController?.popViewController(animated: true)
+            }
+        }
+        
+        navigationController?.pushViewController(emptyNotification.vc, animated: true)
     }
 }

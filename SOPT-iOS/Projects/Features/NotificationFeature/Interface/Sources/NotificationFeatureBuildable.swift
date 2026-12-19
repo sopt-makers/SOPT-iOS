@@ -17,4 +17,5 @@ public protocol NotificationFeatureBuildable {
     func makeOfficialNotificationDetailVC(notificationId: String) -> OfficialNotificationDetailPresentable
     func makeCheckedMemberListVC(notificationId: String) -> UIViewController
     func makeImageZoomInVC(imageUrl: String) -> UIViewController
+    func makeEmptyNotificationVC() -> EmptyNotificationPresentable
 }
