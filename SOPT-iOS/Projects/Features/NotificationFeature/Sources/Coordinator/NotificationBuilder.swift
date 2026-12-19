@@ -17,6 +17,7 @@ public
 final class NotificationBuilder {
     @Injected public var notificationListRepository: NotificationListRepositoryInterface
     @Injected public var notificationDetailRepository: NotificationDetailRepositoryInterface
+    @Injected public var officialNoticeRepository: OfficialNoticeRepositoryInterface
     
     public init() { }
 }
@@ -44,8 +45,10 @@ extension NotificationBuilder: NotificationFeatureBuildable {
         return (officialNotificationDetailVC, viewModel)
     }
     
-    public func makeCheckedMemberListVC() -> UIViewController {
-        return CheckedMemberListVC(rootView: CheckedMemberListView())
+    public func makeCheckedMemberListVC(notificationId: String) -> UIViewController {
+        let useCase = DefaultOfficialNoticeUseCase(repository: officialNoticeRepository)
+        let viewModel = CheckedMemberListViewModel(useCase: useCase, notificationId: notificationId)
+        return CheckedMemberListVC(rootView: CheckedMemberListView(viewModel: viewModel))
     }
     
     public func makeImageZoomInVC(imageUrl: String) -> UIViewController {
