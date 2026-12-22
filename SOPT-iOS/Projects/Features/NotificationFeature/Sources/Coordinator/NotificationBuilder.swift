@@ -39,7 +39,8 @@ extension NotificationBuilder: NotificationFeatureBuildable {
     }
     
     public func makeOfficialNotificationDetailVC(notificationId: String) -> OfficialNotificationDetailPresentable {
-        let viewModel = OfficialNotificationDetailViewModel()
+        let useCase = DefaultOfficialNoticeUseCase(repository: officialNoticeRepository)
+        let viewModel = OfficialNotificationDetailViewModel(usecase: useCase, notificationId: notificationId)
         let officialNotificationDetailVC = OfficialNotificationDetailVC(rootView: OfficialNotificationDetailView(viewModel: viewModel))
         
         return (officialNotificationDetailVC, viewModel)

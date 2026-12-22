@@ -13,15 +13,24 @@ import Networks
 
 public class OfficialNoticeRepository {
     
-    private let service: NotificationService
+    private let notificationService: NotificationService
+    private let officialNoticeService: OfficialNoticeService
     
-    public init(service: NotificationService) {
-        self.service = service
+    public init(
+        notificationService: NotificationService,
+        officialNoticeService: OfficialNoticeService
+    ) {
+        self.notificationService = notificationService
+        self.officialNoticeService = officialNoticeService
     }
 }
 
 extension OfficialNoticeRepository: OfficialNoticeRepositoryInterface {
     public func getCheckedMembers(notificationId: String) async throws -> NoticeCheckMembersModel {
-        try await service.getNotificationCheckedMemberListAsync(notificationId: notificationId).toDomain()
+        try await notificationService.getNotificationCheckedMemberListAsync(notificationId: notificationId).toDomain()
+    }
+    
+    public func getNotificationDetail(notificationId: String) async throws -> OfficialNoticeDetailModel {
+        try await officialNoticeService.getNotificationDetail(notificationId: notificationId).toDomain()
     }
 }

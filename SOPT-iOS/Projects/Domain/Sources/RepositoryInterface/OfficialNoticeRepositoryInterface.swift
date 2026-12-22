@@ -10,4 +10,5 @@ import Foundation
 
 public protocol OfficialNoticeRepositoryInterface {
     func getCheckedMembers(notificationId: String) async throws -> NoticeCheckMembersModel
+    func getNotificationDetail(notificationId: String) async throws -> OfficialNoticeDetailModel
 }
