@@ -53,6 +53,7 @@ public class NotificationListViewModel: NotificationListViewModelType {
         var filterList = PassthroughSubject<[NotificationFilterType], Never>()
         var refreshLoading = PassthroughSubject<Bool, Never>()
         var isAllRead = PassthroughSubject<Bool, Never>()
+        var isReadAllHidden = PassthroughSubject<Bool, Never>()
     }
     
     // MARK: - init
@@ -138,6 +139,8 @@ extension NotificationListViewModel {
             .sink { owner, index in
                 guard owner.filterList.indices.contains(index) else { return }
                 owner.selectedCategory = owner.filterList[index]
+                // 공식 공지는 일괄 읽음 처리 대상이 아니다.
+                output.isReadAllHidden.send(owner.selectedCategory == .officialNotice)
                 let filtered = owner.filterNotifications(owner.notifications, by: owner.selectedCategory)
                 output.notificationList.send(filtered)
             }.store(in: cancelBag)

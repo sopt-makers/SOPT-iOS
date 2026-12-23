@@ -231,6 +231,11 @@ extension NotificationListVC {
             }
             .store(in: cancelBag)
 
+        output.isReadAllHidden
+            .sink { [weak self] isHidden in
+                self?.naviBar.rightButton.isHidden = isHidden
+            }.store(in: self.cancelBag)
+        
         output.isAllRead
             .sink { [weak self] isAllRead in
                 self?.naviBar.rightButton.setTitleColor(isAllRead ? SemanticColor.Fg.Neutral.Default.disabled : SemanticColor.Fg.Brand.default, for: .normal)
