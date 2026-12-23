@@ -11,6 +11,7 @@ import UIKit
 
 import Domain
 
+import Kingfisher
 import MDS
 
 struct OfficialNotificationDetailView: View {
@@ -123,11 +124,17 @@ struct ImagesListView: View {
             .fill(MDSSemanticColor.Bg.Neutral.subtle)
             .aspectRatio(3 / 2, contentMode: .fill)
             .frame(maxWidth: .infinity)
+            .overlay {
+                KFImage(URL(string: url))
+                    .resizable()
+                    .scaledToFill()
+                    .allowsHitTesting(false)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay(alignment: .bottomTrailing) {
                 Button { onZoomTap?(url) } label: { zoomIcon }
                     .padding([.trailing, .bottom], 16)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     private var zoomIcon: some View {
