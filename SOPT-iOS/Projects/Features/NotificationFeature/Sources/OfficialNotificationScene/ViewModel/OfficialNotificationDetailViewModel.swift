@@ -16,19 +16,81 @@ import NotificationFeatureInterface
 
 public class OfficialNotificationDetailViewModel: ObservableObject, OfficialNotificationDetailRoutingTrigger {
 
-    // MARK: - State
-
-    @Published var notificationTitle: String = "SOPT Playground 멘토링 오픈 공지"
-    @Published var createdDate: String =  "2026.10.31 18:00"
-    @Published var notificationText: String = "안녕하세요 ☺️ 플레이그라운드 팀입니다.\n플레이그라운드의 새로운 기능으로 SOPT 회원들 간의 멘토링을 경험하실 수 있습니다. 여러 분야의 멘토분들이 취업준비, 커리어 고민 등 다양한 주제로 멘티분들을 기다리고 있으니 많은 관심 부탁드립니다! 🙌 \n(인원 제한이 있어 빠르게 마감 될 수 있습니다.)"
-    @Published var imageUrls: [String] = ["이미지1", "이미지2", "이미지3", "이미지4"]
+    // MARK: - Properties
+    @Published private(set) var noticeDetail: OfficialNoticeDetailModel?
+    @Published private(set) var isChecked = false
+    
+    var createdDateText: String {
+        guard let createdAt = noticeDetail?.createdAt else { return "" }
+        return DateFormatManager.shared.serverTimeToString(
+            createdAt,
+            from: .dateTimeWithDot,
+            to: .isoWithoutMillis
+        )
+    }
+    
+    var linkTitle: String {
+        guard let detail = noticeDetail else { return "" }
+        return isDeepLink(detail) ? "관련 화면 바로가기" : detail.link
+    }
+    
+    private let officialNoticeUseCase: OfficialNoticeUseCase
+    private let notificationDetailUseCase: NotificationDetailUseCase
+    private let notificationId: String
+    private let noticeId: String
 
     // MARK: - Trigger
-
-    public var onCheckButtonTap: (() -> Void)?
+    
+    public var onCheckSuccess: (() -> Void)?
     public var onLinkButtonTap: ((NotificationFeatureInterface.ShortCutLink) -> Void)?
     public var onCheckedMemberListTap: (() -> Void)?
     public var onZoomInButtonTap: ((String) -> Void)?
+    
+    // MARK: Init
+    init (
+        officialNoticeUseCase: OfficialNoticeUseCase,
+        notificationDetailUseCase: NotificationDetailUseCase,
+        notificationId: String,
+        noticeId: String,
+        isRead: Bool
+    ) {
+        self.officialNoticeUseCase = officialNoticeUseCase
+        self.notificationDetailUseCase = notificationDetailUseCase
+        self.notificationId = notificationId
+        self.noticeId = noticeId
+        self.isChecked = isRead
+    }
 
-    // MARK: - Action
+    // MARK: - Inputs
+    
+    @MainActor
+    func fetchNotificationDetail() async {
+        do {
+            let result = try await officialNoticeUseCase.getNotificationDetail(notificationId: noticeId)
+            noticeDetail = result
+        } catch {
+            ToastUtils.showMDSToast(type: .error, text: I18N.Default.networkError)
+        }
+    }
+    
+    func linkButtonTapped() {
+        guard let detail = noticeDetail, !detail.link.isEmpty else { return }
+        onLinkButtonTap?((url: detail.link, isDeepLink: isDeepLink(detail)))
+    }
+    
+    @MainActor
+    func checkButtonTapped() async {
+        do {
+            isChecked = try await notificationDetailUseCase.readNotification(notificationId: notificationId)
+            if isChecked {
+                onCheckSuccess?()
+            }
+        } catch {
+            ToastUtils.showMDSToast(type: .error, text: I18N.Default.networkError)
+        }
+    }
+    
+    private func isDeepLink(_ detail: OfficialNoticeDetailModel) -> Bool {
+        detail.linkType == "APP"
+    }
 }

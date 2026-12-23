@@ -9,6 +9,8 @@
 import SwiftUI
 import UIKit
 
+import Domain
+
 import MDS
 
 struct OfficialNotificationDetailView: View {
@@ -17,43 +19,55 @@ struct OfficialNotificationDetailView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    textSection
-                    ImagesListView(
-                        imageUrls: viewModel.imageUrls,
-                        onZoomTap: { viewModel.onZoomInButtonTap?($0) }
-                    )
-                    openLinkButton
+                if let detail = viewModel.noticeDetail {
+                    VStack(alignment: .leading, spacing: 16) {
+                        textSection(detail)
+                        ImagesListView(
+                            imageUrls: detail.imageUrls,
+                            onZoomTap: { viewModel.onZoomInButtonTap?($0) }
+                        )
+                        if !detail.link.isEmpty {
+                            openLinkButton
+                        }
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(MDSSemanticColor.Bg.Neutral.ghost, in: RoundedRectangle(cornerRadius: 10))
+                    .padding(.horizontal, 20)
+                    .padding(.top, 20)
                 }
-                .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(MDSSemanticColor.Bg.Neutral.ghost, in: RoundedRectangle(cornerRadius: 10))
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
             }
+            .frame(maxWidth: .infinity)
     
-            FooterView(onMemberListTap: { viewModel.onCheckedMemberListTap?() })
+            FooterView(
+                isChecked: viewModel.isChecked,
+                onMemberListTap: { viewModel.onCheckedMemberListTap?() },
+                onCheckTap: { Task { await viewModel.checkButtonTapped() } }
+            )
         }
         .background(MDSSemanticColor.Bg.Layer.basement)
+        .task {
+            await viewModel.fetchNotificationDetail()
+        }
     }
 }
 
 extension OfficialNotificationDetailView {
-    private var textSection: some View {
+    private func textSection(_ detail: OfficialNoticeDetailModel) -> some View {
         VStack(alignment: .leading, spacing: 20) {
-            header
-            content
+            header(detail)
+            content(detail.content)
         }
     }
 
-    private var header: some View {
+    private func header(_ detail: OfficialNoticeDetailModel) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(viewModel.notificationTitle)
+                Text(detail.title)
                     .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
                     .typography(Typography.title4)
 
-                Text(viewModel.createdDate)
+                Text(viewModel.createdDateText)
                     .foregroundColor(MDSSemanticColor.Fg.Neutral.subtle)
                     .typography(Typography.label4)
             }
@@ -67,19 +81,21 @@ extension OfficialNotificationDetailView {
             .frame(height: 1)
     }
 
-    private var content: some View {
-        Text(viewModel.notificationText)
+    private func content(_ text: String) -> some View {
+        Text(text)
             .foregroundColor(MDSSemanticColor.Fg.Neutral.bold)
             .typography(Typography.body1)
     }
     
     private var openLinkButton: some View {
-        Button(action: { }) {
+        Button(action: {
+            viewModel.linkButtonTapped()
+        }) {
             HStack(spacing: 4) {
                 Image(uiImage: MDSIcon.arrowUpRightOutlined.image)
                     .resizable()
                     .frame(width: 16, height: 16)
-                Text("https://www.sopt.org")
+                Text(viewModel.linkTitle)
                     .typography(Typography.label3)
                     .tint(MDSSemanticColor.Fg.Neutral.bold)
             }
@@ -130,7 +146,9 @@ struct ImagesListView: View {
 }
 
 struct FooterView: View {
+    let isChecked: Bool
     let onMemberListTap: () -> Void
+    let onCheckTap: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -143,11 +161,14 @@ struct FooterView: View {
             .padding(.vertical, 16)
             
             MDSActionButtonView(
-                title: "공지 확인하기",
+                title: isChecked ? "확인 완료" : "공지 확인하기",
                 variant: .primary,
                 size: .large
-            ) { }
-                .padding(.horizontal, 20)
+            ) {
+                onCheckTap()
+            }
+            .disabled(isChecked)
+            .padding(.horizontal, 20)
             
             Text("버튼을 누르면 확인한 멤버로 표시됩니다.")
                 .typography(Typography.body2)
@@ -166,7 +187,7 @@ struct FooterView: View {
     }
     
     private var checkedMemberCountText: some View {
-        let count = Text("4명")
+        let count = Text("4명") // TODO: 서버 API 개발 후 수정
             .foregroundColor(MDSSemanticColor.Fg.Information.default)
 
         return Text("\(count)이 확인했어요")
