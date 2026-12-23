@@ -38,17 +38,22 @@ extension NotificationBuilder: NotificationFeatureBuildable {
         return (notificationDetailVC, viewModel)
     }
     
-    public func makeOfficialNotificationDetailVC(notificationId: String) -> OfficialNotificationDetailPresentable {
-        let useCase = DefaultOfficialNoticeUseCase(repository: officialNoticeRepository)
-        let viewModel = OfficialNotificationDetailViewModel(usecase: useCase, notificationId: notificationId)
+    public func makeOfficialNotificationDetailVC(notificationId: String, noticeId: String, isRead: Bool) -> OfficialNotificationDetailPresentable {
+        let viewModel = OfficialNotificationDetailViewModel(
+            officialNoticeUseCase: DefaultOfficialNoticeUseCase(repository: officialNoticeRepository),
+            notificationDetailUseCase: DefaultNotificationDetailUseCase(repository: notificationDetailRepository),
+            notificationId: notificationId,
+            noticeId: noticeId,
+            isRead: isRead
+        )
         let officialNotificationDetailVC = OfficialNotificationDetailVC(rootView: OfficialNotificationDetailView(viewModel: viewModel))
         
         return (officialNotificationDetailVC, viewModel)
     }
     
-    public func makeCheckedMemberListVC(notificationId: String) -> UIViewController {
+    public func makeCheckedMemberListVC(noticeId: String) -> UIViewController {
         let useCase = DefaultOfficialNoticeUseCase(repository: officialNoticeRepository)
-        let viewModel = CheckedMemberListViewModel(useCase: useCase, notificationId: notificationId)
+        let viewModel = CheckedMemberListViewModel(useCase: useCase, noticeId: noticeId)
         return CheckedMemberListVC(rootView: CheckedMemberListView(viewModel: viewModel))
     }
     
