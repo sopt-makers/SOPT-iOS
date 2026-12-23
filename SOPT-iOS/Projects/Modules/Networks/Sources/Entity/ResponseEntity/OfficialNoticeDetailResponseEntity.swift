@@ -1,5 +1,5 @@
 //
-//  OfficialNotificationDeetailResponseEntity.swift
+//  OfficialNoticeDetailResponseEntity.swift
 //  Networks
 //
 //  Created by 이나연 on 12/23/26.
@@ -8,7 +8,7 @@
 
 import Foundation
 
-public struct OfficialNoticeDeetailResponseEntity: Decodable {
+public struct OfficialNoticeDetailResponseEntity: Decodable {
     public let id: Int
     public let title: String
     public let content: String
