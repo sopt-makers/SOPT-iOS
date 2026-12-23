@@ -16,4 +16,5 @@ public struct NotificationListEntity: Codable {
     public let category: String?
     public let isRead: Bool
     public let createdAt: String
+    public let noticeId: Int?
 }

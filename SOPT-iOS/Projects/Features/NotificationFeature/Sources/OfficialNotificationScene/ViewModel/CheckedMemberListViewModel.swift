@@ -22,7 +22,7 @@ final class CheckedMemberListViewModel: ObservableObject {
     @Published var selectedFilter: NotificationCheckType = .unread
     
     private let useCase: OfficialNoticeUseCase
-    private let notificationId: String
+    private let noticeId: String
     private var latestRequestID = 0
 
     private var readCount: Int { checkedMembers?.readCount ?? 0 }
@@ -43,9 +43,9 @@ final class CheckedMemberListViewModel: ObservableObject {
     
     // MARK: - init
     
-    init(useCase: OfficialNoticeUseCase, notificationId: String) {
+    init(useCase: OfficialNoticeUseCase, noticeId: String) {
         self.useCase = useCase
-        self.notificationId = notificationId
+        self.noticeId = noticeId
     }
     
     // MARK: - Outputs
@@ -67,7 +67,7 @@ final class CheckedMemberListViewModel: ObservableObject {
         let requestID = latestRequestID
 
         do {
-            let result = try await useCase.getCheckedMembers(notificationId: notificationId)
+            let result = try await useCase.getCheckedMembers(notificationId: noticeId)
             guard requestID == latestRequestID else { return }
             checkedMembers = result
         } catch is CancellationError {

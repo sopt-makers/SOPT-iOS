@@ -19,6 +19,7 @@ extension NotificationListEntity {
                                           content: content,
                                           category: category,
                                           isRead: isRead,
-                                          createdAt: createdAt)
+                                          createdAt: createdAt,
+                                          noticeId: noticeId)
     }
 }
