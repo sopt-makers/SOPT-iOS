@@ -25,6 +25,7 @@ public class NotificationListViewModel: NotificationListViewModelType {
     private let coordinator: AnyCoordinatorObject
     private let useCase: NotificationListUseCase
     private var cancelBag = CancelBag()
+    private let markAsReadRequest = PassthroughSubject<String, Never>()
     
     let filterList: [NotificationFilterType] = [.all, .officialNotice, .generalNotice, .news]
     var notifications: [NotificationListModel] = [] // 리스트 뷰에서 snapshot을 사용하기 때문에 중복된 모델이 있으면 안 된다.
@@ -65,6 +66,10 @@ public class NotificationListViewModel: NotificationListViewModelType {
 // MARK: - Methods
 
 extension NotificationListViewModel {
+    public func markAsRead(notificationId: String) {
+        markAsReadRequest.send(notificationId)
+    }
+    
     public func transform(from input: Input, cancelBag: CancelBag) -> Output {
         let output = Output()
         self.bindOutput(output: output, cancelBag: cancelBag)
@@ -94,14 +99,20 @@ extension NotificationListViewModel {
                 let filtered = owner.filterNotifications(owner.notifications, by: owner.selectedCategory)
                 guard filtered.indices.contains(index) else { return }
                 let notification = filtered[index]
+                let isOfficial = owner.isOfficialNotice(notification)
+                // noticeId가 null인 공식 공지는 일반 알림 상세로 보낸다.
                 let notificationType: NotificationDetailType =
-                    notification.category == NotificationFilterType.officialNotice.serverKey ? .official : .general
-                
+                    notification.noticeId.flatMap {
+                        isOfficial ? .official(noticeId: $0, isRead: notification.isRead) : nil
+                    } ?? .general
                 
                 owner.onNotificationTap?(notification.notificationId, notificationType)
-                owner.read(notificationId: notification.notificationId)
+                // 공식 공지는 상세에서 "공지 확인하기"를 눌러야 읽음 처리된다.
+                if !isOfficial {
+                    owner.read(notificationId: notification.notificationId)
+                }
                 output.notificationList.send(owner.filterNotifications(owner.notifications, by: owner.selectedCategory))
-                output.isAllRead.send(owner.notifications.allSatisfy { $0.isRead })
+                output.isAllRead.send(owner.isAllReadExceptOfficial)
                 
                 AmplitudeInstance.shared.track(eventType: .clickNotificationItem,
                                                eventProperties: [
@@ -155,10 +166,18 @@ extension NotificationListViewModel {
                 owner.removeDuplicatesAndUpdateNotifications(contentsOf: notificationList)
                 let filtered = owner.filterNotifications(owner.notifications, by: owner.selectedCategory)
                 output.notificationList.send(filtered)
-                output.isAllRead.send(owner.notifications.allSatisfy { $0.isRead })
+                output.isAllRead.send(owner.isAllReadExceptOfficial)
                 owner.endPaging(isEmptyResponse: notificationList.isEmpty)
 
                 output.refreshLoading.send(false)
+            }.store(in: cancelBag)
+
+        markAsReadRequest
+            .withUnretained(self)
+            .sink { owner, notificationId in
+                owner.read(notificationId: notificationId)
+                output.notificationList.send(owner.filterNotifications(owner.notifications, by: owner.selectedCategory))
+                output.isAllRead.send(owner.isAllReadExceptOfficial)
             }.store(in: cancelBag)
 
         useCase.readSuccess
@@ -168,6 +187,8 @@ extension NotificationListViewModel {
                 print("모든 알림 읽음 처리: \(readSuccess)")
                 if readSuccess {
                     owner.notifications = owner.notifications.map {
+                        // 서버의 일괄 읽음 처리는 공식 공지를 제외한다.
+                        guard !owner.isOfficialNotice($0) else { return $0 }
                         var notification = $0
                         notification.isRead = true
                         return notification
@@ -190,7 +211,8 @@ extension NotificationListViewModel {
                 content: "공식 공지 본문 테스트입니다.",
                 category: NotificationFilterType.officialNotice.serverKey,
                 isRead: false,
-                createdAt: "2026-11-19T10:00:00"
+                createdAt: "2026-11-19T10:00:00",
+                noticeId: 1
             ), at: 0)
         }
         #endif
@@ -208,6 +230,14 @@ extension NotificationListViewModel {
         if isEmptyResponse && self.page > 0 {
             self.page -= 1
         }
+    }
+    
+    private var isAllReadExceptOfficial: Bool {
+        notifications.filter { !isOfficialNotice($0) }.allSatisfy { $0.isRead }
+    }
+    
+    private func isOfficialNotice(_ notification: NotificationListModel) -> Bool {
+        notification.category == NotificationFilterType.officialNotice.serverKey
     }
     
     private func read(notificationId: String) {

@@ -57,12 +57,15 @@ public final class NotificationCoordinator: BaseCoordinator {
             self?.navigationController?.popViewController(animated: true)
         }
         
-        notificationList.vm.onNotificationTap = { [weak self] notificationId, notificationType in
+        let listViewModel: any NotificationListRoutingTrigger = notificationList.vm
+        notificationList.vm.onNotificationTap = { [weak self, weak listViewModel] notificationId, notificationType in
             switch notificationType {
             case .general:
                 self?.showNotificationDetail(notificationId: notificationId)
-            case .official:
-                self?.showOfficialNotificationDetail(notificationId: notificationId)
+            case .official(let noticeId, let isRead):
+                self?.showOfficialNotificationDetail(notificationId: notificationId, noticeId: String(noticeId), isRead: isRead) {
+                    listViewModel?.markAsRead(notificationId: notificationId)
+                }
             }
             
         }
@@ -84,11 +87,22 @@ public final class NotificationCoordinator: BaseCoordinator {
         navigationController?.pushViewController(notificationDetail.vc, animated: true)
     }
     
-    public func showOfficialNotificationDetail(notificationId: String) {
-        var officialNotificationDetail = factory.makeOfficialNotificationDetailVC(notificationId: notificationId)
+    public func showOfficialNotificationDetail(
+        notificationId: String,
+        noticeId: String,
+        isRead: Bool,
+        onCheckSuccess: @escaping () -> Void
+    ) {
+        var officialNotificationDetail = factory.makeOfficialNotificationDetailVC(
+            notificationId: notificationId,
+            noticeId: noticeId,
+            isRead: isRead
+        )
+        
+        officialNotificationDetail.vm.onCheckSuccess = onCheckSuccess
         
         officialNotificationDetail.vm.onCheckedMemberListTap = { [weak self] in
-            self?.showCheckedMemberList(notificationId: notificationId)
+            self?.showCheckedMemberList(noticeId: noticeId)
         }
         
         officialNotificationDetail.vm.onZoomInButtonTap = { [weak self] imageUrl in
@@ -97,11 +111,19 @@ public final class NotificationCoordinator: BaseCoordinator {
             self.navigationController?.present(view, animated: true)
         }
         
+        officialNotificationDetail.vm.onLinkButtonTap = { [weak self] link in
+            guard let self else { return }
+            let destination: NotificationCoordinatorDestination = link.isDeepLink
+                ? .deepLink(url: link.url)
+                : .webLink(url: link.url)
+            self.delegate?.notificationCoordinator(self, to: destination)
+        }
+        
         navigationController?.pushViewController(officialNotificationDetail.vc, animated: true)
     }
     
-    private func showCheckedMemberList(notificationId: String) {
-        let checkedMemberList = factory.makeCheckedMemberListVC(notificationId: notificationId)
+    private func showCheckedMemberList(noticeId: String) {
+        let checkedMemberList = factory.makeCheckedMemberListVC(noticeId: noticeId)
         navigationController?.pushViewController(checkedMemberList, animated: true)
     }
     
