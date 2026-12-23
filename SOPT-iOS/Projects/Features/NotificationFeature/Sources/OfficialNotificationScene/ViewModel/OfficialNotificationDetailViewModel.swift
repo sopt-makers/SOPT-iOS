@@ -65,6 +65,11 @@ public class OfficialNotificationDetailViewModel: ObservableObject, OfficialNoti
     
     @MainActor
     func fetchNotificationDetail() async {
+        if !noticeId.isEmpty {
+            noticeDetail = OfficialNoticeDetailModel(id: 1, title: "딥링크 테스트", content: "본문", linkType: "APP", link: "home/poke/notification-list",
+                                                     imageUrls: [], createdAt: "2026-10-31T18:00:00", updatedAt: "2026-10-31T18:00:00")
+            return
+        }
         do {
             let result = try await officialNoticeUseCase.getNotificationDetail(noticeId: noticeId)
             noticeDetail = result
