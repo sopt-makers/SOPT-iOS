@@ -39,6 +39,7 @@ struct OfficialNotificationDetailView: View {
                 }
             }
             .frame(maxWidth: .infinity)
+            .refreshable { await viewModel.fetchNotificationDetail() }
     
             FooterView(
                 isChecked: viewModel.isChecked,
