@@ -11,7 +11,7 @@ import Foundation
 import Domain
 import Networks
 
-extension OfficialNoticeDeetailResponseEntity {
+extension OfficialNoticeDetailResponseEntity {
     public func toDomain() -> OfficialNoticeDetailModel {
         return OfficialNoticeDetailModel(
             id: id,

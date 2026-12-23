@@ -67,7 +67,7 @@ final class CheckedMemberListViewModel: ObservableObject {
         let requestID = latestRequestID
 
         do {
-            let result = try await useCase.getCheckedMembers(notificationId: noticeId)
+            let result = try await useCase.getCheckedMembers(noticeId: noticeId)
             guard requestID == latestRequestID else { return }
             checkedMembers = result
         } catch is CancellationError {

@@ -13,11 +13,11 @@ import Moya
 public typealias DefaultOfficialNoticeService = BaseService<OfficialNoticeAPI>
 
 public protocol OfficialNoticeService {
-    func getNotificationDetail(notificationId: String) async throws -> OfficialNoticeDeetailResponseEntity
+    func getNotificationDetail(noticeId: String) async throws -> OfficialNoticeDetailResponseEntity
 }
 
 extension DefaultOfficialNoticeService: OfficialNoticeService {
-    public func getNotificationDetail(notificationId: String) async throws -> OfficialNoticeDeetailResponseEntity {
-        try await requestObjectAsync(.getNoticeDetail(notificationId: notificationId))
+    public func getNotificationDetail(noticeId: String) async throws -> OfficialNoticeDetailResponseEntity {
+        try await requestObjectAsync(.getNoticeDetail(noticeId: noticeId))
     }
 }

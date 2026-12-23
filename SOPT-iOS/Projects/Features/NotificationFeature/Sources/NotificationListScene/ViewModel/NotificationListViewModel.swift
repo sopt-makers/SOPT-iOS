@@ -108,8 +108,8 @@ extension NotificationListViewModel {
                     } ?? .general
                 
                 owner.onNotificationTap?(notification.notificationId, notificationType)
-                // 공식 공지는 상세에서 "공지 확인하기"를 눌러야 읽음 처리된다.
-                if !isOfficial {
+                // 공식 공지 상세로 가는 경우는 "공지 확인하기"를 눌러야 읽음 처리된다.
+                if case .general = notificationType {
                     owner.read(notificationId: notification.notificationId)
                 }
                 output.notificationList.send(owner.filterNotifications(owner.notifications, by: owner.selectedCategory))

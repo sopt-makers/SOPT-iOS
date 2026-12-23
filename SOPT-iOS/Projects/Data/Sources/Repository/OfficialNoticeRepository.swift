@@ -26,11 +26,11 @@ public class OfficialNoticeRepository {
 }
 
 extension OfficialNoticeRepository: OfficialNoticeRepositoryInterface {
-    public func getCheckedMembers(notificationId: String) async throws -> NoticeCheckMembersModel {
-        try await notificationService.getNotificationCheckedMemberListAsync(notificationId: notificationId).toDomain()
+    public func getCheckedMembers(noticeId: String) async throws -> NoticeCheckMembersModel {
+        try await notificationService.getNotificationCheckedMemberListAsync(noticeId: noticeId).toDomain()
     }
     
-    public func getNotificationDetail(notificationId: String) async throws -> OfficialNoticeDetailModel {
-        try await officialNoticeService.getNotificationDetail(notificationId: notificationId).toDomain()
+    public func getNotificationDetail(noticeId: String) async throws -> OfficialNoticeDetailModel {
+        try await officialNoticeService.getNotificationDetail(noticeId: noticeId).toDomain()
     }
 }

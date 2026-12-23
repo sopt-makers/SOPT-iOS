@@ -66,7 +66,7 @@ public class OfficialNotificationDetailViewModel: ObservableObject, OfficialNoti
     @MainActor
     func fetchNotificationDetail() async {
         do {
-            let result = try await officialNoticeUseCase.getNotificationDetail(notificationId: noticeId)
+            let result = try await officialNoticeUseCase.getNotificationDetail(noticeId: noticeId)
             noticeDetail = result
         } catch {
             ToastUtils.showMDSToast(type: .error, text: I18N.Default.networkError)
