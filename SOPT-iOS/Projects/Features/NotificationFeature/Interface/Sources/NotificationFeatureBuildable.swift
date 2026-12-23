@@ -14,8 +14,8 @@ import BaseFeatureDependency
 public protocol NotificationFeatureBuildable {
     func makeNotificationList(coordinator: Coordinator) -> NotificationListPresentable
     func makeNotificationDetailVC(notificationId: String) -> NotificationDetailPresentable
-    func makeOfficialNotificationDetailVC(notificationId: String) -> OfficialNotificationDetailPresentable
-    func makeCheckedMemberListVC(notificationId: String) -> UIViewController
+    func makeOfficialNotificationDetailVC(notificationId: String, noticeId: String, isRead: Bool) -> OfficialNotificationDetailPresentable
+    func makeCheckedMemberListVC(noticeId: String) -> UIViewController
     func makeImageZoomInVC(imageUrl: String) -> UIViewController
     func makeEmptyNotificationVC() -> EmptyNotificationPresentable
 }

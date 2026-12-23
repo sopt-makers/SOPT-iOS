@@ -117,13 +117,10 @@ extension ApplicationCoordinator: NotificationCoordinatorDelegate {
     public func notificationCoordinator(_ coordinator: NotificationCoordinator, to destination: NotificationCoordinatorDestination) {
         switch destination {
         case .deepLink(let url):
+            // 화면 이동은 bindNotification()의 구독에서 처리한다.
             self.notificationHandler.receive(deepLink: url)
-            guard let deepLink = self.notificationHandler.deepLink.value else { return }
-            handleDeepLink(deepLink: deepLink)
         case .webLink(let url):
             self.notificationHandler.receive(webLink: url)
-            guard let webLink = self.notificationHandler.webLink.value else { return }
-            handleWebLink(webLink: webLink)
         }
     }
 }

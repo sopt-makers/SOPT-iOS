@@ -17,11 +17,12 @@ public struct NotificationListModel: Hashable {
     public let category: String?
     public var isRead: Bool
     public let createdAt: String
+    public let noticeId: Int?
     public var formattedCreatedAt: String {
         self.createdAt.serverTimeToString(forUse: .forNotification)
     }
 
-    public init(notificationId: String, userId: Int, title: String, content: String?, category: String?, isRead: Bool, createdAt: String) {
+    public init(notificationId: String, userId: Int, title: String, content: String?, category: String?, isRead: Bool, createdAt: String, noticeId: Int?) {
         self.notificationId = notificationId
         self.userId = userId
         self.title = title
@@ -29,5 +30,6 @@ public struct NotificationListModel: Hashable {
         self.category = category
         self.isRead = isRead
         self.createdAt = createdAt
+        self.noticeId = noticeId
     }
 }
