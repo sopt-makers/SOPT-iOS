@@ -43,6 +43,7 @@ struct OfficialNotificationDetailView: View {
     
             FooterView(
                 isChecked: viewModel.isChecked,
+                isLoaded: viewModel.noticeDetail != nil,
                 onMemberListTap: { viewModel.onCheckedMemberListTap?() },
                 onCheckTap: { Task { await viewModel.checkButtonTapped() } }
             )
@@ -155,6 +156,7 @@ struct ImagesListView: View {
 
 struct FooterView: View {
     let isChecked: Bool
+    let isLoaded: Bool
     let onMemberListTap: () -> Void
     let onCheckTap: () -> Void
 
@@ -175,7 +177,7 @@ struct FooterView: View {
             ) {
                 onCheckTap()
             }
-            .disabled(isChecked)
+            .disabled(isChecked || !isLoaded)
             .padding(.horizontal, 20)
             
             Text("버튼을 누르면 확인한 멤버로 표시됩니다.")
