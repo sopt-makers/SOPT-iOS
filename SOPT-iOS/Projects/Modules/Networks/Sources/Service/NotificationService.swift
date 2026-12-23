@@ -16,7 +16,8 @@ public typealias DefaultNotificationService = BaseService<NotificationAPI>
 public protocol NotificationService {
     func getNotificationList(page: Int) -> AnyPublisher<[NotificationListEntity], Error>
     func readNotification(notificationId: String?) -> AnyPublisher<Int, Error>
-    func getNotificationDetail(notificationId: String) -> AnyPublisher<NotificationDetailEntity, Error>
+    func readNotificationAsync(notificationId: String) async throws -> Int
+    func getNotificationDetailAsync(notificationId: String) async throws -> NotificationDetailEntity
     func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemberResponseEntity
 }
 
@@ -30,8 +31,12 @@ extension DefaultNotificationService: NotificationService {
         requestObjectInCombineNoResult(.readNotification(notificationId: notificationId))
     }
     
-    public func getNotificationDetail(notificationId: String) -> AnyPublisher<NotificationDetailEntity, Error> {
-        requestObjectInCombine(.getNotificationDetail(notificationId: notificationId))
+    public func readNotificationAsync(notificationId: String) async throws -> Int {
+        try await requestObjectAsyncNoResult(.readNotification(notificationId: notificationId))
+    }
+    
+    public func getNotificationDetailAsync(notificationId: String) async throws -> NotificationDetailEntity {
+        try await requestObjectAsync(.getNotificationDetail(notificationId: notificationId))
     }
     
     public func getNotificationCheckedMemberListAsync(notificationId: String) async throws -> OfficialNoticeCheckMemberResponseEntity {

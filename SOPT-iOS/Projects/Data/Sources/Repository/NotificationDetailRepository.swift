@@ -6,16 +6,12 @@
 //  Copyright © 2023 SOPT-iOS. All rights reserved.
 //
 
-import Combine
-
-import Core
 import Domain
 import Networks
 
 public class NotificationDetailRepository {
     
     private let service: NotificationService
-    private let cancelBag = CancelBag()
     
     public init(service: NotificationService) {
         self.service = service
@@ -23,15 +19,11 @@ public class NotificationDetailRepository {
 }
 
 extension NotificationDetailRepository: NotificationDetailRepositoryInterface {
-    public func readNotification(notificationId: String) -> AnyPublisher<Bool, Error> {
-        service.readNotification(notificationId: notificationId)
-            .map { $0 == 200 }
-            .eraseToAnyPublisher()
+    public func readNotification(notificationId: String) async throws -> Bool {
+        try await service.readNotificationAsync(notificationId: notificationId) == 200
     }
     
-    public func getNotificationDetail(notificationId: String) -> AnyPublisher<NotificationDetailModel, Error> {
-        service.getNotificationDetail(notificationId: notificationId)
-            .map { $0.toDomain() }
-            .eraseToAnyPublisher()
+    public func getNotificationDetail(notificationId: String) async throws -> NotificationDetailModel {
+        try await service.getNotificationDetailAsync(notificationId: notificationId).toDomain()
     }
 }
