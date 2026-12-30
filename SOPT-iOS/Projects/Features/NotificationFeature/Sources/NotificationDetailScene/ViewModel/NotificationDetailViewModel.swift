@@ -55,12 +55,10 @@ public class NotificationDetailViewModel: NotificationDetailViewModelType {
 extension NotificationDetailViewModel {
     public func transform(from input: Input, cancelBag: CancelBag) -> Output {
         let output = Output()
-        self.bindOutput(output: output, cancelBag: cancelBag)
-        
         input.viewDidLoad
             .withUnretained(self)
             .sink { owner, _ in
-                owner.useCase.getNotificationDetail(notificationId: owner.notificationId)
+                Task { await owner.fetchNotificationDetail(output: output) }
                 AmplitudeInstance.shared.trackWithUserType(event: .viewNotificationDetail)
             }.store(in: cancelBag)
 
@@ -77,20 +75,23 @@ extension NotificationDetailViewModel {
         return output
     }
   
-    private func bindOutput(output: Output, cancelBag: CancelBag) {
-        useCase.notificationDetail
-            .withUnretained(self)
-            .sink { owner, notificationDetail in
-                output.notification.send(notificationDetail)
-                owner.notification = notificationDetail
-                owner.useCase.readNotification(notificationId: owner.notificationId)
-            }.store(in: cancelBag)
+    @MainActor
+    private func fetchNotificationDetail(output: Output) async {
+        do {
+            let detail = try await useCase.getNotificationDetail(notificationId: notificationId)
+            notification = detail
+            output.notification.send(detail)
+        } catch {
+            print("NotificationDetail Error: \(error)")
+            return
+        }
         
-        useCase.readSuccess
-            .asDriver()
-            .sink { readSuccess in
-                print("읽음 처리: \(readSuccess)")
-            }.store(in: cancelBag)
+        do {
+            let readSuccess = try await useCase.readNotification(notificationId: notificationId)
+            print("읽음 처리: \(readSuccess)")
+        } catch {
+            print("ReadNotification Error: \(error)")
+        }
     }
     
     private func makeShortCutLink() -> ShortCutLink? {

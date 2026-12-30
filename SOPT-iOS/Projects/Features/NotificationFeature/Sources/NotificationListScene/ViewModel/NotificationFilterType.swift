@@ -17,7 +17,7 @@ enum NotificationFilterType: String {
     var serverKey: String {
         switch self {
         case .all: return "ALL"
-        case .officialNotice: return "OFFICIAL" // TODO: 서버 나오면 수정
+        case .officialNotice: return "OFFICIAL_NOTICE"
         case .generalNotice: return "NOTICE"
         case .news: return "NEWS"
         }

@@ -6,11 +6,9 @@
 //  Copyright © 2023 SOPT-iOS. All rights reserved.
 //
 
-import Core
-
-import Combine
+import Foundation
 
 public protocol NotificationDetailRepositoryInterface {
-    func readNotification(notificationId: String) -> AnyPublisher<Bool, Error>
-    func getNotificationDetail(notificationId: String) -> AnyPublisher<NotificationDetailModel, Error>
+    func readNotification(notificationId: String) async throws -> Bool
+    func getNotificationDetail(notificationId: String) async throws -> NotificationDetailModel
 }

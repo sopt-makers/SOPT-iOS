@@ -13,7 +13,7 @@ import Core
 import Domain
 
 public protocol OfficialNotificationDetailRoutingTrigger {
-    var onCheckButtonTap: (() -> Void)? { get set }
+    var onCheckSuccess: (() -> Void)? { get set }
     var onLinkButtonTap: ((ShortCutLink) -> Void)? { get set }
     var onCheckedMemberListTap: (() -> Void)? { get set }
     var onZoomInButtonTap: ((String) -> Void)? { get set }

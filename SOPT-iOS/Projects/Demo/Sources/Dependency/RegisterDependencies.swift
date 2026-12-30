@@ -95,7 +95,8 @@ extension AppDelegate {
             interface: OfficialNoticeRepositoryInterface.self,
             implement: {
                 OfficialNoticeRepository(
-                    service: DefaultNotificationService.standard
+                    notificationService: DefaultNotificationService.standard,
+                    officialNoticeService: DefaultOfficialNoticeService.standard
                 )
             }
         )

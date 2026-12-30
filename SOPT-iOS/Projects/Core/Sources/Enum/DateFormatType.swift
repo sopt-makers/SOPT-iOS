@@ -13,6 +13,7 @@ public enum DateFormatType: String {
     case isoWithoutMillis = "yyyy-MM-dd'T'HH:mm:ss"
     case dateTimeDash = "yyyy-MM-dd HH:mm:ss"
     case dateWithDot = "yyyy.MM.dd"
+    case dateTimeWithDot = "yyyy.MM.dd HH:mm"
     case dateWithDash = "yyyy-MM-dd"
     case dateWithSlash = "yy/MM/dd"
     case monthDayWeek = "M월 d일 EEEE"

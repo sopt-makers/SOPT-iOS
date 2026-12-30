@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+import Kingfisher
 import MDS
 
 struct ImageZoomInView: View {
@@ -32,9 +33,14 @@ struct ImageZoomInView: View {
 
 extension ImageZoomInView {
     private var imageSection: some View {
-        Rectangle()
-            .fill(Color(uiColor: SemanticColor.Bg.Neutral.subtle))
-            .aspectRatio(contentMode: .fit)
+        KFImage(URL(string: imageUrl))
+            .placeholder {
+                Rectangle()
+                    .fill(Color(uiColor: SemanticColor.Bg.Neutral.subtle))
+                    .aspectRatio(contentMode: .fit)
+            }
+            .resizable()
+            .scaledToFit()
             .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 

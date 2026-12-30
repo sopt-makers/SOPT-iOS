@@ -14,7 +14,7 @@ import Moya
 /// NOTE: 어드민에서 관리, OperationURL로 사용되는 API라서 따로 분리
 
 public enum OfficialNoticeAPI {
-    case getNoticeDetail(notificationId: String)
+    case getNoticeDetail(noticeId: String)
 }
 
 extension OfficialNoticeAPI: BaseAPI {
@@ -22,8 +22,8 @@ extension OfficialNoticeAPI: BaseAPI {
     
     public var path: String {
         switch self {
-        case .getNoticeDetail(let notificationId):
-            return "/notices/\(notificationId)"
+        case .getNoticeDetail(let noticeId):
+            return "/notices/\(noticeId)"
         }
     }
     

@@ -9,7 +9,8 @@
 import Foundation
 
 public protocol OfficialNoticeUseCase {
-    func getCheckedMembers(notificationId: String) async throws -> NoticeCheckMembersModel
+    func getCheckedMembers(noticeId: String) async throws -> NoticeCheckMembersModel
+    func getNotificationDetail(noticeId: String) async throws -> OfficialNoticeDetailModel
 }
 
 public class DefaultOfficialNoticeUseCase {
@@ -23,7 +24,11 @@ public class DefaultOfficialNoticeUseCase {
 
 extension DefaultOfficialNoticeUseCase: OfficialNoticeUseCase {
     
-    public func getCheckedMembers(notificationId: String) async throws -> NoticeCheckMembersModel {
-        try await repository.getCheckedMembers(notificationId: notificationId)
+    public func getCheckedMembers(noticeId: String) async throws -> NoticeCheckMembersModel {
+        try await repository.getCheckedMembers(noticeId: noticeId)
+    }
+    
+    public func getNotificationDetail(noticeId: String) async throws -> OfficialNoticeDetailModel {
+        try await repository.getNotificationDetail(noticeId: noticeId)
     }
 }

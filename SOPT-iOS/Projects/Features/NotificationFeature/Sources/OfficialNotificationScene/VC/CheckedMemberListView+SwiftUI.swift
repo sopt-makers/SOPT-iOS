@@ -40,10 +40,10 @@ struct CheckedMemberListView: View {
         HStack(spacing: 10) {
             ForEach(NotificationCheckType.allCases, id: \.self) { filter in
                 MDSChipView(
-                    title: "\(filter.title) \(viewModel.count(for: filter))명",
+                    "\(filter.title) \(viewModel.count(for: filter))명",
                     size: .small,
-                    type: .solid,
-                    isSelected: viewModel.selectedFilter == filter
+                    isSelected: viewModel.selectedFilter == filter,
+                    type: .solid
                 ) {
                     viewModel.selectedFilter = filter
                 }

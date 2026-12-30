@@ -14,7 +14,7 @@ public enum NotificationAPI {
     case getNotificationList(page: Int)
     case readNotification(notificationId: String?)
     case getNotificationDetail(notificationId: String)
-    case getCheckedMemberList(notificationId: String)
+    case getCheckedMemberList(noticeId: String)
 }
 
 extension NotificationAPI: BaseAPI {
@@ -35,8 +35,8 @@ extension NotificationAPI: BaseAPI {
             return "/notification/read/\(notificationId)"
         case .getNotificationDetail(let notificationId):
             return "/notification/detail/\(notificationId)"
-        case .getCheckedMemberList(let notificationId):
-            return "/official-notices/\(notificationId)/members"
+        case .getCheckedMemberList(let noticeId):
+            return "/official-notices/\(noticeId)/members"
         }
     }
     

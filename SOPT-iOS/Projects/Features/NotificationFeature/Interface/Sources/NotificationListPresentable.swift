@@ -13,13 +13,14 @@ import Core
 import Domain
 
 public enum NotificationDetailType {
-    case official
     case general
+    case official(noticeId: Int, isRead: Bool)
 }
 
-public protocol NotificationListRoutingTrigger {
+public protocol NotificationListRoutingTrigger: AnyObject {
     var onNaviBackButtonTap: (() -> Void)? { get set }
     var onNotificationTap: ((_ notificationId: String, _ notificationType: NotificationDetailType) -> Void)? { get set }
+    func markAsRead(notificationId: String)
 }
 public typealias NotificationListViewModelType = ViewModelType & NotificationListRoutingTrigger
 public typealias NotificationListPresentable = (vc: UIViewController, vm: any NotificationListViewModelType)
